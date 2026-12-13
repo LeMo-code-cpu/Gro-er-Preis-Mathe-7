@@ -8,11 +8,13 @@
 @media(max-width:699px){main{padding:12px}.top h1{font-size:30px}.teams{gap:6px}.team{padding:7px;grid-template-columns:1fr;gap:1px}.team .score{font-size:1.5rem}.team small{font-size:.7rem}.team input{font-size:1rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{grid-template-rows:62px repeat(5,48px);gap:5px}.catname{font-size:1rem}.tile{min-height:48px;font-size:1.5rem}.panel{padding:16px}.qtop{align-items:flex-start}.qtext{font-size:1.48rem}.qtext.with-visual{font-size:1.35rem}.actions button{flex:1 1 100%}.question-open .team small{font-size:.65rem}.question-open .team{padding:5px 7px}.question-open .top h1{font-size:1.25rem}.question-open .tools button{font-size:.8rem;padding:8px}.question-open .team input{font-size:.9rem}.question-open .team .score{font-size:1.2rem}}
 @media(hover:hover) and (pointer:fine){button:hover:not(:disabled){filter:brightness(1.12)}}
 .grade-menu{margin:18px 0}.grade-menu h2{font-size:clamp(24px,3vw,40px);margin-bottom:5px}.grade-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.grade-card{text-align:left;padding:20px;min-height:120px;display:grid;gap:6px;align-content:center}.grade-card strong{font-size:clamp(24px,4vw,48px);color:var(--accent)}.grade-card span{font-size:clamp(14px,1.8vw,20px);color:var(--muted);font-weight:500}.grade-card small{font-size:.78rem;color:var(--green)}@media(max-width:480px){.grade-cards{grid-template-columns:1fr}.grade-card{min-height:85px;padding:12px}}[hidden]{display:none!important}
+
+.visual-panel{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}.visual-panel:has(#visual[hidden]){display:none}.visual-panel button{font-size:.84rem;min-height:44px;align-self:flex-end}.visual-panel .visual{margin:0 auto;width:100%;padding:12px;max-width:680px}.visual svg{max-height:none;overflow:visible}.math-table{border-collapse:collapse;width:100%;table-layout:auto;font-size:clamp(16px,2.1vw,25px);line-height:1.3;color:#17344e;font-variant-numeric:tabular-nums}.math-table caption{font-weight:750;margin:0 0 10px;font-size:.95em}.math-table th,.math-table td{border:1.5px solid #71869b;padding:10px 8px;text-align:center;overflow-wrap:normal;hyphens:auto}.math-table th{background:#dce9f4;font-weight:700}.math-table td{background:#fff;font-weight:600}.math-table td:empty{height:2em}.qbody.visual-expanded{display:flex!important;flex-direction:column;align-items:stretch;gap:16px}.qbody.visual-expanded .visual{max-width:1000px}.qbody.visual-expanded .math-table{font-size:clamp(18px,2.8vw,32px)}.qbody.visual-expanded .qtext{font-size:clamp(1.45rem,2.8vw,2rem)}.qbody.has-visual{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.qbody .visual-panel:has(#visual[hidden]){display:none}@media(max-width:699px){.math-table th,.math-table td{padding:7px 4px;font-size:.88em}.visual-panel .visual{padding:8px}}
 </style></head><body><main>
 <header class="top"><div><p class="eyebrow" id="gradeTitle">Mathequiz · Klassenauswahl</p><h1>Der Große Preis</h1><p class="sub">5 Kategorien · 25 Fragen · gemeinsam denken</p></div><div class="tools"><button id="chooseGrade" type="button" hidden>Klasse wechseln</button><button id="textSize" type="button" aria-pressed="false">A+ Schrift</button><button id="fullscreen" type="button">Vollbild</button><button id="restart" type="button">Neu starten</button></div></header>
 <p id="startup" class="startup">Das Quiz benötigt JavaScript. Falls diese Meldung stehen bleibt, öffne die veröffentlichte Website in Safari (nicht die Dateivorschau).</p><section id="gradeMenu" class="panel grade-menu" hidden><h2>Welche Klasse spielt?</h2><p class="sub">Wählt eine Klassenstufe. Spielstände werden getrennt gespeichert.</p><div id="gradeCards" class="grade-cards"></div></section><section class="teams" id="teams" hidden aria-label="Punktestände"></section>
 <section id="board" hidden><div class="status"><p id="turn" aria-live="polite"></p><p class="sub" id="progress"></p></div><div class="grid" id="grid" aria-label="Spielfeld"></div><p id="end" class="notice" hidden aria-live="polite"></p><details class="rules"><summary>Spielregeln</summary><p>Das markierte Team wählt ein Feld. Alle Teams dürfen überlegen, das aktive Team antwortet zuerst. Bei einer falschen Antwort oder Zeitablauf kann die Lehrkraft die Frage an das nächste Team weitergeben. Jede Gruppe erhält höchstens einen Versuch pro Frage. Danach wird aufgelöst. Die reguläre Auswahlreihenfolge bleibt erhalten, auch wenn ein anderes Team die Punkte holt. Die Denkzeit wird von der Lehrkraft gestartet und kann verlängert werden. Gleichwertige Begründungen gelten.</p><p>Teamnamen lassen sich oben ändern. Ein Neustart setzt alle Punkte und Felder zurück. Für die Moderation gibt es ein separates Lösungsblatt.</p></details></section>
-<section id="question" class="panel" hidden aria-label="Aktuelle Frage"><div class="qtop"><div><p id="qcat" class="badge"></p><p id="attempt" class="muted"></p></div><div><div class="clock" id="clock" aria-live="off">00:00</div><div class="clock-controls" id="timerControls"><button id="startTimer" type="button">Start</button><button id="resetTimer" type="button">Reset</button><button id="extra" type="button">+30 s</button></div></div></div><div id="qbody" class="qbody"><h2 class="qtext" id="qtext" tabindex="-1"></h2><div id="visual" class="visual" hidden></div></div><div id="answer" class="answer" hidden><h3>Lösung</h3><div id="answerText"></div></div><p id="result" class="notice" aria-live="polite" hidden></p><div class="actions" id="attemptActions"><button id="correct" class="good" type="button">Richtig · Punkte vergeben</button><button id="pass" type="button">Falsch · weitergeben</button><button id="reveal" class="danger" type="button">Ohne Punkte auflösen</button></div><div class="actions"><button id="back" class="primary" type="button" hidden>Zurück zum Spielfeld</button></div></section>
+<section id="question" class="panel" hidden aria-label="Aktuelle Frage"><div class="qtop"><div><p id="qcat" class="badge"></p><p id="attempt" class="muted"></p></div><div><div class="clock" id="clock" aria-live="off">00:00</div><div class="clock-controls" id="timerControls"><button id="startTimer" type="button">Start</button><button id="resetTimer" type="button">Reset</button><button id="extra" type="button">+30 s</button></div></div></div><div id="qbody" class="qbody"><h2 class="qtext" id="qtext" tabindex="-1"></h2><div id="visualPanel" class="visual-panel"><button id="enlargeVisual" type="button" aria-pressed="false" hidden>Darstellung vergrößern</button><div id="visual" class="visual" hidden></div></div></div><div id="answer" class="answer" hidden><h3>Lösung</h3><div id="answerText"></div></div><p id="result" class="notice" aria-live="polite" hidden></p><div class="actions" id="attemptActions"><button id="correct" class="good" type="button">Richtig · Punkte vergeben</button><button id="pass" type="button">Falsch · weitergeben</button><button id="reveal" class="danger" type="button">Ohne Punkte auflösen</button></div><div class="actions"><button id="back" class="primary" type="button" hidden>Zurück zum Spielfeld</button></div></section>
 </main><script>
 // FRAGENPOOL: Die 25 Fragen und Lösungen können direkt hier bearbeitet werden.
 const questionSets = {
@@ -26,7 +28,7 @@ const questionSets = {
           "question": "Schreibt als Zahl: drei Millionen, vierzigtausend und sieben. Welche Ziffer steht an der Tausenderstelle?",
           "answer": "3 040 007; an der Tausenderstelle steht 0.",
           "label": "Zahl lesen",
-          "visual": ""
+          "visual": "g5_0_20"
         },
         {
           "points": 40,
@@ -47,14 +49,14 @@ const questionSets = {
           "question": "Bildet mit 0, 2, 4, 7 und 9 die größte und die kleinste fünfstellige Zahl. Jede Ziffer muss genau einmal vorkommen. Wie groß ist ihre Differenz?",
           "answer": "97 420 und 20 479; Differenz: 76 941.",
           "label": "Ziffern legen",
-          "visual": ""
+          "visual": "g5_0_80"
         },
         {
           "points": 100,
           "question": "Eine Zahl wird auf Hunderter zu 3 500 und auf Tausender zu 3 000 gerundet. Welche natürlichen Zahlen sind möglich? Begründet die Grenzen.",
           "answer": "3 450 bis 3 499. Hunderterrundung: 3 450–3 549; Tausenderrundung: 2 500–3 499. Die gemeinsame Menge enthält 50 Zahlen.",
           "label": "Runden rückwärts",
-          "visual": ""
+          "visual": "g5_0_100"
         }
       ]
     },
@@ -88,14 +90,14 @@ const questionSets = {
           "question": "Mila behauptet: 6 432 : 8 = 84. Findet ihren Fehler und überprüft das richtige Ergebnis.",
           "answer": "804; 84 · 8 = 672, 804 · 8 = 6 432. Die Null an der Zehnerstelle fehlt.",
           "label": "Fehler finden",
-          "visual": ""
+          "visual": "g5_1_80"
         },
         {
           "points": 100,
-          "question": "Bei einer Division durch 12 ist der Quotient 73 und der Rest 5. Wie lautet die Ausgangszahl? Welche größte Ausgangszahl könnte bei demselben Quotienten entstehen?",
+          "question": "Bei einer Division durch 12 ist der Quotient 73 und der Rest 5. Wie lautet die Ausgangszahl? Welche größte Ausgangszahl könnte bei demselben Quotienten und Divisor entstehen?",
           "answer": "73 · 12 + 5 = 881. Größter Rest 11; 73 · 12 + 11 = 887.",
           "label": "Rückwärts rechnen",
-          "visual": ""
+          "visual": "g5_1_100"
         }
       ]
     },
@@ -160,24 +162,24 @@ const questionSets = {
         },
         {
           "points": 60,
-          "question": "In einer Klasse wurden 30 Kinder nach ihrem Schulweg gefragt. 12 kommen zu Fuß, 7 mit dem Bus, 5 mit dem Fahrrad. Alle übrigen kommen mit dem Auto. Wie viele sind das?",
+          "question": "30 Kinder wurden nach ihrem Schulweg gefragt. Wie viele Kinder kommen mit dem Auto? Nutzt die Tabelle.",
           "answer": "30 − (12 + 7 + 5) = 6.",
           "label": "Fehlende Zahl",
-          "visual": ""
+          "visual": "g5_3_60"
         },
         {
           "points": 80,
-          "question": "Im AG-Diagramm wechseln 4 Kinder von Sport zu Kunst und 2 von Musik zu Schach. Welche AG hat dann die meisten Stimmen?",
+          "question": "Im AG-Diagramm wechseln 4 Kinder von Sport zu Kunst und 2 von Musik zu Schach. Welche AG oder welche AGs haben dann die meisten Stimmen?",
           "answer": "Sport 10, Kunst 10, Musik 8, Schach 10. Drei AGs liegen gleichauf.",
           "label": "Neue Abstimmung",
           "visual": "ag"
         },
         {
           "points": 100,
-          "question": "Zwei Säulen für 18 und 20 Stimmen werden gezeichnet. Die senkrechte Achse beginnt erst bei 16. Die zweite Säule ist deshalb doppelt so hoch wie die erste. Erklärt, warum das täuscht. Wie sollte die Achse beginnen?",
+          "question": "Gruppe A hat 18 Stimmen, Gruppe B hat 20. Im Diagramm ist die Säule von B doppelt so hoch wie die von A. Warum täuscht das Diagramm? Wie sollte die senkrechte Achse beginnen?",
           "answer": "Die sichtbaren Höhen sind 2 und 4, obwohl es nur 2 Stimmen Unterschied gibt. Die Säulenachse sollte bei 0 beginnen und gleichmäßig eingeteilt sein.",
           "label": "Diagramm hinterfragen",
-          "visual": ""
+          "visual": "g5_3_100"
         }
       ]
     },
@@ -197,28 +199,28 @@ const questionSets = {
           "question": "156 Kinder fahren auf einen Ausflug. In einen Bus passen 48 Kinder. Wie viele Busse sind mindestens nötig? Wie viele Plätze bleiben frei?",
           "answer": "4 Busse; 192 − 156 = 36 freie Plätze.",
           "label": "Verteilen",
-          "visual": ""
+          "visual": "g5_4_40"
         },
         {
           "points": 60,
           "question": "Ein Film startet um 14:35 Uhr und dauert 95 Minuten. Danach sind 20 Minuten Pause. Wann endet die Pause?",
           "answer": "Filmende 16:10 Uhr, Pause bis 16:30 Uhr.",
           "label": "Zeit",
-          "visual": ""
+          "visual": "g5_4_60"
         },
         {
           "points": 80,
           "question": "Ich denke mir eine Zahl. Ich verdopple sie, addiere 18 und teile das Ergebnis durch 6. Ich erhalte 12. Welche Zahl war es?",
           "answer": "Rückwärts: 12 · 6 = 72; 72 − 18 = 54; 54 : 2 = 27.",
           "label": "Zahlenspiel",
-          "visual": ""
+          "visual": "g5_4_80"
         },
         {
           "points": 100,
           "question": "Auf einem Hof sind insgesamt 14 Hühner und Kaninchen. Zusammen haben die Tiere 38 Beine. Wie viele Hühner und wie viele Kaninchen sind es? Begründet.",
           "answer": "5 Kaninchen und 9 Hühner. 14 Hühner hätten 28 Beine; 10 zusätzliche Beine bedeuten 5 Kaninchen, da jedes 2 Beine mehr hat.",
           "label": "Köpfe und Beine",
-          "visual": ""
+          "visual": "g5_4_100"
         }
       ]
     }
@@ -254,14 +256,14 @@ const questionSets = {
           "question": "Welche Zahl liegt auf der Zahlengeraden genau in der Mitte zwischen −5/6 und 1/3? Begründet eure Antwort.",
           "answer": "−1/4. Der Abstand der beiden Zahlen ist 7/6. Von −5/6 aus geht man die Hälfte, also 7/12, nach rechts: −10/12 + 7/12 = −3/12 = −1/4. Alternativ: (−5/6 + 1/3) : 2.",
           "label": "Mitte zweier Brüche",
-          "visual": ""
+          "visual": "g7_0_80"
         },
         {
           "points": 100,
           "question": "Eine Flasche ist zu 3/4 gefüllt. Ihr trinkt 2/3 des vorhandenen Inhalts und füllt danach 1/5 des gesamten Fassungsvermögens nach. Welcher Bruchteil der Flasche ist jetzt gefüllt? Erklärt euren Rechenweg.",
           "answer": "9/20. Getrunken: 2/3 · 3/4 = 1/2 der ganzen Flasche. Übrig: 3/4 − 1/2 = 1/4. Nachfüllen: 1/4 + 1/5 = 9/20.",
           "label": "Bruchteile von Bruchteilen",
-          "visual": ""
+          "visual": "g7_0_100"
         }
       ]
     },
@@ -319,10 +321,10 @@ const questionSets = {
         },
         {
           "points": 40,
-          "question": "Die Zuordnung ist antiproportional. Ergänzt die fehlenden Werte und nennt die Antiproportionalitätskonstante.\nx:   3     6     8\ny:  16     ?     ?",
+          "question": "Die Zuordnung ist antiproportional. Ergänzt die fehlenden Werte in der Tabelle und nennt die Antiproportionalitätskonstante.",
           "answer": "Konstante: 3 · 16 = 48. Für x = 6 gilt y = 8; für x = 8 gilt y = 6.",
           "label": "Antiproportionale Tabelle",
-          "visual": ""
+          "visual": "g7_2_40"
         },
         {
           "points": 60,
@@ -333,17 +335,17 @@ const questionSets = {
         },
         {
           "points": 80,
-          "question": "Eine proportionale und eine antiproportionale Zuordnung gehen beide durch den Punkt (6 | 12). Gebt für beide eine Formel an. Bestimmt, bei welcher der beiden Zuordnungen y für x = 3 größer ist und um wie viel.",
+          "question": "Eine proportionale und eine antiproportionale Zuordnung gehen beide durch den Punkt (6 | 12). Gebt für beide eine Formel an. Bei welcher Zuordnung ist y für x = 3 größer, und um wie viel?",
           "answer": "Proportional: y = 2 · x. Antiproportional: y = 72 : x. Bei x = 3 gilt y = 6 bzw. y = 24. Antiproportional: um 18 größer.",
           "label": "Zwei Zuordnungen mit einem gemeinsamen Punkt",
-          "visual": ""
+          "visual": "g7_2_80"
         },
         {
           "points": 100,
           "question": "Vier gleich schnelle Drucker benötigen zusammen sechs Minuten für 240 Seiten. Wie lange benötigen zwei dieser Drucker für 360 Seiten? Erklärt beide Abhängigkeiten.",
           "answer": "18 Minuten. Vier Drucker brauchen für 360 Seiten 9 Minuten (1,5-fache Seitenzahl). Zwei statt vier Drucker benötigen die doppelte Zeit, also 18 Minuten. Alternativ: 10 Seiten je Drucker und Minute.",
           "label": "Dreisatz mit zwei Abhängigkeiten",
-          "visual": ""
+          "visual": "g7_2_100"
         }
       ]
     },
@@ -356,14 +358,14 @@ const questionSets = {
           "question": "Ein Winkel ist 225° groß. Wie viele Grad fehlen bis zu einem Vollwinkel? Wie heißt die Winkelart des 225°-Winkels?",
           "answer": "360° − 225° = 135°. Winkelart: überstumpfer Winkel (zwischen 180° und 360°).",
           "label": "Winkel und Vollwinkel",
-          "visual": ""
+          "visual": "g7_3_20"
         },
         {
           "points": 40,
           "question": "Auf einer Karte im Maßstab 1 : 25 000 misst eine Strecke 6,4 cm. Wie lang ist diese Strecke in Wirklichkeit? Gebt die Länge in Kilometern an.",
           "answer": "6,4 cm · 25 000 = 160 000 cm = 1600 m = 1,6 km.",
           "label": "Maßstab",
-          "visual": ""
+          "visual": "g7_3_40"
         },
         {
           "points": 60,
@@ -377,14 +379,14 @@ const questionSets = {
           "question": "Ein Quader ist 12 cm lang, 8 cm breit und 6 cm hoch. Wie viele Würfel mit 2 cm Kantenlänge passen genau hinein? Wie groß ist die Oberfläche des ursprünglichen Quaders?",
           "answer": "6 · 4 · 3 = 72 Würfel. Oberfläche: 2 · (12 · 8 + 12 · 6 + 8 · 6) = 2 · (96 + 72 + 48) = 432 cm².",
           "label": "Quader und kleine Würfel",
-          "visual": ""
+          "visual": "g7_3_80"
         },
         {
           "points": 100,
-          "question": "Eine 24 cm lange Schnur bildet den Rand eines Rechtecks. Die Seitenlängen sollen positive ganze Zentimeter sein. Welche Seitenlängen ergeben die größte Fläche? Begründet, dass kein anderes zulässiges Rechteck größer ist.",
+          "question": "Eine 24 cm lange Schnur bildet den Rand eines Rechtecks (auch ein Quadrat ist erlaubt). Die Seitenlängen sollen positive ganze Zentimeter sein. Welche Seitenlängen ergeben die größte Fläche? Begründet, dass kein anderes zulässiges Rechteck größer ist.",
           "answer": "6 cm × 6 cm, Fläche 36 cm². Die Seitenlängen addieren sich zu 12. Bis auf Vertauschung sind die Möglichkeiten 1×11, 2×10, 3×9, 4×8, 5×7, 6×6; Flächen: 11, 20, 27, 32, 35, 36 cm².",
           "label": "Maximaler Flächeninhalt",
-          "visual": ""
+          "visual": "g7_3_100"
         }
       ]
     },
@@ -411,21 +413,21 @@ const questionSets = {
           "question": "Team A erzielt bei 30 Würfen neun Sechsen. Team B erzielt bei 50 Würfen vierzehn Sechsen. Welches Team hat die größere relative Häufigkeit für die Sechs? Begründet rechnerisch.",
           "answer": "A: 9/30 = 0,30 = 30 %. B: 14/50 = 0,28 = 28 %. Team A hat die größere relative Häufigkeit.",
           "label": "Absolute und relative Häufigkeit vergleichen",
-          "visual": ""
+          "visual": "g7_4_60"
         },
         {
           "points": 80,
           "question": "Fünf Zahlen sind der Größe nach sortiert: 2, 4, ?, 8, 11. Ihr arithmetisches Mittel ist 6,4. Bestimmt die fehlende Zahl, den Median und die Spannweite.",
           "answer": "Summe: 5 · 6,4 = 32. Fehlende Zahl: 32 − (2 + 4 + 8 + 11) = 7. Median: 7; Spannweite: 11 − 2 = 9.",
           "label": "Fehlender Wert und Kennwerte",
-          "visual": ""
+          "visual": "g7_4_80"
         },
         {
           "points": 100,
           "question": "Bei 20 Würfen fallen acht Sechsen. Danach fallen zunächst nur andere Augenzahlen, bis die relative Häufigkeit der Sechs 1/4 beträgt. Wie viele zusätzliche Würfe waren das? Danach fallen nur noch Sechsen: Wie viele davon braucht ihr, bis die relative Häufigkeit genau 1/3 beträgt?",
           "answer": "Zunächst 12 Würfe: 8/32 = 1/4. Danach 4 Sechsen: (8 + 4)/(32 + 4) = 12/36 = 1/3. Begründung ohne Gleichung: für 1/3 müssen 2 Nicht-Sechsen auf eine Sechs kommen; die 24 Nicht-Sechsen bleiben gleich, also braucht man insgesamt 12 Sechsen.",
           "label": "Relative Häufigkeit rückwärts bestimmen",
-          "visual": ""
+          "visual": "g7_4_100"
         }
       ]
     }
@@ -481,7 +483,7 @@ const questionSets = {
           "question": "Ein rechtwinkliges Dreieck hat Katheten 6 cm und 8 cm. Wie lang ist die Hypotenuse?",
           "answer": "√(36+64) = 10 cm.",
           "label": "Hypotenuse",
-          "visual": ""
+          "visual": "g9_1_20"
         },
         {
           "points": 40,
@@ -495,21 +497,21 @@ const questionSets = {
           "question": "Eine 13 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht 5 m von der Wand entfernt. Wie hoch reicht sie?",
           "answer": "√(169−25) = 12 m.",
           "label": "Leiter",
-          "visual": ""
+          "visual": "g9_1_60"
         },
         {
           "points": 80,
           "question": "Die Diagonale eines Rechtecks ist 17 cm lang, eine Seite 8 cm. Berechnet die andere Seite und den Flächeninhalt.",
           "answer": "√(289−64) = 15 cm; 120 cm².",
           "label": "Rechteck",
-          "visual": ""
+          "visual": "g9_1_80"
         },
         {
           "points": 100,
           "question": "Ein Quader ist 6 cm breit, 8 cm tief und 24 cm hoch. Wie lang ist die Strecke zwischen zwei gegenüberliegenden Ecken durch das Innere? Erklärt euren Weg.",
           "answer": "Bodendiagonale √(36+64)=10 cm. Raumdiagonale √(100+576)=26 cm.",
           "label": "Raumdiagonale",
-          "visual": ""
+          "visual": "g9_1_100"
         }
       ]
     },
@@ -526,31 +528,31 @@ const questionSets = {
         },
         {
           "points": 40,
-          "question": "Eine Tabelle enthält die Paare (1|2), (2|4), (1|5) und (3|6). Ist das eine Funktion von x nach y? Begründet.",
+          "question": "Die Tabelle zeigt eine Zuordnung von x nach y. Ist sie eine Funktion? Begründet eure Entscheidung.",
           "answer": "Nein, x=1 wird sowohl 2 als auch 5 zugeordnet.",
           "label": "Funktion erkennen",
-          "visual": ""
+          "visual": "g9_2_40"
         },
         {
           "points": 60,
           "question": "Eine Gerade geht durch (0|−2) und (3|4). Gebt eine passende Funktionsgleichung an.",
           "answer": "Steigung (4−(−2))/3=2; f(x)=2x−2.",
           "label": "Gerade aus Punkten",
-          "visual": ""
+          "visual": "g9_2_60"
         },
         {
           "points": 80,
           "question": "Zwei Tarife kosten in Euro: A(x)=2x+6, B(x)=3x+2. Wann kosten beide gleich viel und welcher ist bei 7 Einheiten günstiger?",
           "answer": "Bei x=4 kosten beide 14 €. Bei 7: A=20 €, B=23 €; A ist günstiger.",
           "label": "Tarife vergleichen",
-          "visual": ""
+          "visual": "g9_2_80"
         },
         {
           "points": 100,
           "question": "Eine lineare Funktion f hat die Nullstelle 3 und erfüllt f(5)=−8. Bestimmt f(x). Erklärt euren Weg.",
           "answer": "Punkte (3|0) und (5|−8), Steigung −4, f(x)=−4x+12.",
           "label": "Schnittpunkt rückwärts",
-          "visual": ""
+          "visual": "g9_2_100"
         }
       ]
     },
@@ -577,7 +579,7 @@ const questionSets = {
           "question": "f(x)=−2x² und g(x)=0,5x². Berechnet beide Werte für x=−4 und beschreibt die Öffnung der beiden Parabeln.",
           "answer": "f(−4)=−32, nach unten; g(−4)=8, nach oben.",
           "label": "Zwei Parabeln",
-          "visual": ""
+          "visual": "g9_3_60"
         },
         {
           "points": 80,
@@ -618,21 +620,21 @@ const questionSets = {
           "question": "6 gleich schnelle Pumpen leeren ein Becken in 8 Stunden. Wie lange brauchen 4 Pumpen für dasselbe Becken?",
           "answer": "6·8:4 = 12 Stunden.",
           "label": "Antiproportional",
-          "visual": ""
+          "visual": "g9_4_60"
         },
         {
           "points": 80,
           "question": "Ein Preis steigt zuerst um 20 % und sinkt danach um 20 %. Liegt er wieder beim Ausgangspreis? Begründet mit 100 € als Beispiel.",
           "answer": "Nein: 100 € → 120 € → 96 €, also 4 % unter dem Ausgangspreis.",
           "label": "Preisfehler",
-          "visual": ""
+          "visual": "g9_4_80"
         },
         {
           "points": 100,
           "question": "Ein Rechteck hat Umfang 34 cm. Seine ganzzahligen Seitenlängen unterscheiden sich um 5 cm. Findet die Seitenlängen und den Flächeninhalt.",
           "answer": "Summe 17, Differenz 5: 11 cm und 6 cm; Fläche 66 cm².",
           "label": "Rechteck-Knobelaufgabe",
-          "visual": ""
+          "visual": "g9_4_100"
         }
       ]
     }
@@ -688,7 +690,7 @@ const questionSets = {
           "question": "Wie lautet der Satz des Pythagoras?",
           "answer": "In einem rechtwinkligen Dreieck gilt a²+b²=c², wobei c die Hypotenuse ist.",
           "label": "Pythagoras",
-          "visual": ""
+          "visual": "g11_1_20"
         },
         {
           "points": 40,
@@ -716,7 +718,7 @@ const questionSets = {
           "question": "Wie groß ist die Innenwinkelsumme eines Sechsecks?",
           "answer": "(6−2)·180°=720°.",
           "label": "Winkelsumme",
-          "visual": ""
+          "visual": "g11_1_100"
         }
       ]
     },
@@ -736,14 +738,14 @@ const questionSets = {
           "question": "Wenn 10 gleiche Schrauben 8 Gramm wiegen: Wie schwer sind 75 Schrauben?",
           "answer": "75·8/10 = 60 g.",
           "label": "Schrauben",
-          "visual": ""
+          "visual": "g11_2_40"
         },
         {
           "points": 60,
           "question": "Ein Maurer braucht 3 Tage für eine Mauer. Wie lange brauchen 6 gleich schnell arbeitende Maurer, wenn sie sich nicht behindern?",
           "answer": "3/6 = 0,5 Tage.",
           "label": "Maurer",
-          "visual": ""
+          "visual": "g11_2_60"
         },
         {
           "points": 80,
@@ -825,7 +827,7 @@ const questionSets = {
           "question": "Wie viele verschiedene geordnete Ergebnisse gibt es beim Wurf mit drei unterscheidbaren sechsseitigen Würfeln?",
           "answer": "6³ = 216.",
           "label": "Drei Würfel",
-          "visual": ""
+          "visual": "g11_4_60"
         },
         {
           "points": 80,
@@ -839,7 +841,7 @@ const questionSets = {
           "question": "Wie groß ist die Wahrscheinlichkeit, mit drei fairen, unabhängig geworfenen sechsseitigen Würfeln einen Drilling zu würfeln?",
           "answer": "6 günstige von 216 gleich wahrscheinlichen geordneten Ergebnissen: 1/36 ≈ 2,8 %.",
           "label": "Drilling",
-          "visual": ""
+          "visual": "g11_4_100"
         }
       ]
     }
@@ -865,7 +867,7 @@ function syncTime(){if(timer)seconds=Math.max(0,Math.ceil((deadline-Date.now())/
 function stopTimer(){syncTime();if(timer)clearInterval(timer);timer=null;renderClock();}
 function startTimer(){if(timer){stopTimer();return;}if(seconds<=0||!current||current.finished)return;deadline=Date.now()+seconds*1000;timer=setInterval(()=>{syncTime();if(seconds===0)stopTimer();else renderClock();},150);renderClock();}
 function setTime(n){stopTimer();allotted=n;seconds=n;renderClock();}
-function openQuestion(ci,ri){if(current)return;const item=categories[ci].items[ri];current={ci,ri,item,chooser:state.turn,attempt:0,finished:false};$('board').hidden=true;$('question').hidden=false;document.body.classList.add('question-open');$('qcat').textContent=categories[ci].name+' · '+item.points+' Punkte';$('qtext').textContent=item.question;$('qtext').classList.toggle('with-visual',!!item.visual);$('qbody').classList.toggle('has-visual',!!item.visual);$('visual').hidden=!item.visual;$('visual').innerHTML=item.visual==='graph'?graphSVG:item.visual==='shape'?shapeSVG:item.visual==='ag'?agSVG:'';$('answer').hidden=true;$('result').hidden=true;$('back').hidden=true;$('attemptActions').hidden=false;$('timerControls').hidden=false;setTime(timeByPoints[item.points]);renderAttempt();window.scrollTo(0,0);}
+function openQuestion(ci,ri){if(current)return;const item=categories[ci].items[ri];current={ci,ri,item,chooser:state.turn,attempt:0,finished:false};$('board').hidden=true;$('question').hidden=false;document.body.classList.add('question-open');$('qcat').textContent=categories[ci].name+' · '+item.points+' Punkte';$('qtext').textContent=item.question;$('qtext').classList.toggle('with-visual',!!item.visual);$('qbody').classList.toggle('has-visual',!!item.visual);$('visual').hidden=!item.visual;$('visualPanel').hidden=!item.visual;$('visual').innerHTML=visuals[item.visual] || '';$('qbody').classList.remove('visual-expanded');$('enlargeVisual').hidden=!item.visual;$('enlargeVisual').textContent='Darstellung vergrößern';$('enlargeVisual').setAttribute('aria-pressed','false');$('answer').hidden=true;$('result').hidden=true;$('back').hidden=true;$('attemptActions').hidden=false;$('timerControls').hidden=false;setTime(timeByPoints[item.points]);renderAttempt();window.scrollTo(0,0);}
 function renderAttempt(){renderTeams();$('attempt').textContent=teamName(activeTeam())+' antwortet · Versuch '+(current.attempt+1)+' von 3';$('pass').textContent=current.attempt===2?'Falsch · auflösen':'Falsch · weitergeben';}
 function finish(winner){if(!current||current.finished)return;const i=current.item;const key=current.ci+'-'+current.ri;stopTimer();current.finished=true;if(winner!==null)state.scores[winner]+=i.points;state.used[key]=winner;state.turn=(current.chooser+1)%3;save();$('answerText').textContent=i.answer;$('answer').hidden=false;$('result').textContent=winner===null?'Keine Punkte für diese Frage.':teamName(winner)+' erhält '+i.points+' Punkte!';$('result').hidden=false;$('attemptActions').hidden=true;$('timerControls').hidden=true;$('back').hidden=false;renderTeams();requestAnimationFrame(()=>{if($('back').getBoundingClientRect().bottom>window.innerHeight){$('answer').scrollIntoView({block:'start',behavior:'auto'});}});}
 $('startTimer').addEventListener('click',startTimer);$('resetTimer').addEventListener('click',()=>setTime(allotted));$('extra').addEventListener('click',()=>{if(current&&!current.finished){syncTime();seconds+=30;if(timer)deadline+=30000;renderClock();}});
@@ -877,6 +879,8 @@ $('fullscreen').hidden=!(enterFS&&leaveFS&&fsAllowed);$('fullscreen').addEventLi
 const graphSVG=`<svg viewBox="0 0 560 300" role="img" aria-label="Kosten in Euro über der Stückzahl; zwei Geraden A und B"><rect width="560" height="300" fill="#f6f9ff"/><g stroke="#d5e0ed" stroke-width="1">${[0,1,2,3,4,5,6].map(x=>`<line x1="${58+70*x}" y1="20" x2="${58+70*x}" y2="244"/>`).join('')}${[0,4,8,12,16,20].map(y=>`<line x1="58" y1="${244-y*11}" x2="478" y2="${244-y*11}"/>`).join('')}</g><g stroke="#142b49" stroke-width="2"><path d="M58 15 V244 H492" fill="none"/></g><g fill="#142b49" font-size="16" text-anchor="middle">${[0,1,2,3,4,5,6].map(x=>`<text x="${58+70*x}" y="265">${x}</text>`).join('')}${[4,8,12,16,20].map(y=>`<text x="36" y="${249-y*11}">${y}</text>`).join('')}<text x="490" y="287">Stück</text><text x="65" y="15" text-anchor="start">Euro</text></g><path d="M58 244 L478 46" fill="none" stroke="#0a7283" stroke-width="4"/><path d="M58 200 L478 68" fill="none" stroke="#b34825" stroke-width="4" stroke-dasharray="12 5"/><g font-size="20" font-weight="bold"><text x="490" y="46" fill="#0a7283">A</text><text x="490" y="86" fill="#b34825">B</text></g></svg>`;
 const shapeSVG=`<svg viewBox="0 0 480 280" role="img" aria-label="L-Figur: Rechteck 10 mal 7 Zentimeter, oben rechts ausgeschnittenes Rechteck 4 mal 3 Zentimeter"><path d="M65 35 H245 V125 H365 V245 H65 Z" fill="#bbdce9" stroke="#164960" stroke-width="3"/><path d="M245 35 H365 V125" fill="none" stroke="#8596a7" stroke-width="2" stroke-dasharray="7 5"/><g font-size="18" fill="#102b43" text-anchor="middle"><text x="215" y="268">10 cm</text><text x="42" y="144" transform="rotate(-90 42 144)">7 cm</text><text x="305" y="24">4 cm</text><text x="388" y="83" transform="rotate(90 388 83)">3 cm</text></g></svg>`;
 const agSVG=`<svg viewBox="0 0 560 310" role="img" aria-label="Säulendiagramm der AG-Wahl"><rect width="560" height="310" fill="#f6f9ff"/><g stroke="#d5e0ed"><path d="M65 250 H520"/><path d="M65 222 H520"/><path d="M65 194 H520"/><path d="M65 166 H520"/><path d="M65 138 H520"/><path d="M65 110 H520"/><path d="M65 82 H520"/><path d="M65 54 H520"/><path d="M65 26 H520"/></g><path d="M65 20 V250 H530" stroke="#142b49" stroke-width="2" fill="none"/><g font-size="17" fill="#142b49" text-anchor="end"><text x="52" y="256">0</text><text x="52" y="228">2</text><text x="52" y="200">4</text><text x="52" y="172">6</text><text x="52" y="144">8</text><text x="52" y="116">10</text><text x="52" y="88">12</text><text x="52" y="60">14</text><text x="52" y="32">16</text></g><text x="65" y="16" font-size="16" fill="#142b49">Stimmen</text><rect x="100" y="54" width="64" height="196" fill="#337e9d"/><text x="132" y="278" font-size="18" text-anchor="middle" fill="#142b49">Sport</text><rect x="210" y="166" width="64" height="84" fill="#337e9d"/><text x="242" y="278" font-size="18" text-anchor="middle" fill="#142b49">Kunst</text><rect x="320" y="110" width="64" height="140" fill="#337e9d"/><text x="352" y="278" font-size="18" text-anchor="middle" fill="#142b49">Musik</text><rect x="430" y="138" width="64" height="112" fill="#337e9d"/><text x="462" y="278" font-size="18" text-anchor="middle" fill="#142b49">Schach</text></svg>`;
+const visuals=Object.assign({graph:graphSVG,shape:shapeSVG,ag:agSVG},{"g5_0_20": "<table class=\"math-table\"><caption>Stellenwerttafel</caption><tr><th scope=\"col\">Mio.</th><th scope=\"col\">HT</th><th scope=\"col\">ZT</th><th scope=\"col\">T</th><th scope=\"col\">H</th><th scope=\"col\">Z</th><th scope=\"col\">E</th></tr><tr><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr></table>", "g5_0_80": "<svg viewBox=\"0 0 550 125\" role=\"img\" aria-label=\"Fünf Ziffernkarten: 0, 2, 4, 7, 9.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"35\" y=\"24\" width=\"80\" height=\"74\" rx=\"8\" fill=\"#e1edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"75\" y=\"74\" font-size=\"35\" text-anchor=\"middle\" >0</text><rect x=\"135\" y=\"24\" width=\"80\" height=\"74\" rx=\"8\" fill=\"#e1edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"175\" y=\"74\" font-size=\"35\" text-anchor=\"middle\" >2</text><rect x=\"235\" y=\"24\" width=\"80\" height=\"74\" rx=\"8\" fill=\"#e1edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"275\" y=\"74\" font-size=\"35\" text-anchor=\"middle\" >4</text><rect x=\"335\" y=\"24\" width=\"80\" height=\"74\" rx=\"8\" fill=\"#e1edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"375\" y=\"74\" font-size=\"35\" text-anchor=\"middle\" >7</text><rect x=\"435\" y=\"24\" width=\"80\" height=\"74\" rx=\"8\" fill=\"#e1edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"475\" y=\"74\" font-size=\"35\" text-anchor=\"middle\" >9</text></g></svg>", "g5_0_100": "<table class=\"math-table\"><tr><th scope=\"col\">Runden auf …</th><th scope=\"col\">Gerundete Zahl</th></tr><tr><th scope=\"row\">Hunderter</th><td>3 500</td></tr><tr><th scope=\"row\">Tausender</th><td>3 000</td></tr></table>", "g5_1_80": "<svg viewBox=\"0 0 500 120\" role=\"img\" aria-label=\"Milas falsche Rechnung: 6432 geteilt durch 8 gleich 84.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"12\" y=\"10\" width=\"476\" height=\"98\" rx=\"8\" fill=\"#fff8ed\" stroke=\"#d18c31\" stroke-width=\"2\"/><text x=\"28\" y=\"38\" font-size=\"18\" text-anchor=\"start\" >Milas Ergebnis</text><text x=\"250\" y=\"79\" font-size=\"34\" text-anchor=\"middle\" >6 432 : 8 = 84</text></g></svg>", "g5_1_100": "<table class=\"math-table\"><caption>Division mit Rest</caption><tr><th scope=\"col\">Ausgangszahl</th><th scope=\"col\">Divisor</th><th scope=\"col\">Quotient</th><th scope=\"col\">Rest</th></tr><tr><td>?</td><td>12</td><td>73</td><td>5</td></tr><tr><td>möglichst groß</td><td>12</td><td>73</td><td>?</td></tr></table>", "g5_3_60": "<table class=\"math-table\"><tr><th scope=\"col\">Schulweg</th><th scope=\"col\">Kinder</th></tr><tr><th scope=\"row\">Zu Fuß</th><td>12</td></tr><tr><th scope=\"row\">Bus</th><td>7</td></tr><tr><th scope=\"row\">Fahrrad</th><td>5</td></tr><tr><th scope=\"row\">Auto</th><td>?</td></tr><tr><th scope=\"row\">Insgesamt</th><td>30</td></tr></table>", "g5_3_100": "<svg viewBox=\"0 0 540 305\" role=\"img\" aria-label=\"Säulendiagramm: A 18 Stimmen, B 20 Stimmen. Die senkrechte Achse beginnt bei 16 und endet bei 20.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><line x1=\"70\" y1=\"230\" x2=\"480\" y2=\"230\" stroke=\"#d0dfeb\" stroke-width=\"1\" /><text x=\"56\" y=\"237\" font-size=\"19\" text-anchor=\"end\" >16</text><line x1=\"70\" y1=\"183\" x2=\"480\" y2=\"183\" stroke=\"#d0dfeb\" stroke-width=\"1\" /><text x=\"56\" y=\"190\" font-size=\"19\" text-anchor=\"end\" >17</text><line x1=\"70\" y1=\"136\" x2=\"480\" y2=\"136\" stroke=\"#d0dfeb\" stroke-width=\"1\" /><text x=\"56\" y=\"143\" font-size=\"19\" text-anchor=\"end\" >18</text><line x1=\"70\" y1=\"89\" x2=\"480\" y2=\"89\" stroke=\"#d0dfeb\" stroke-width=\"1\" /><text x=\"56\" y=\"96\" font-size=\"19\" text-anchor=\"end\" >19</text><line x1=\"70\" y1=\"42\" x2=\"480\" y2=\"42\" stroke=\"#d0dfeb\" stroke-width=\"1\" /><text x=\"56\" y=\"49\" font-size=\"19\" text-anchor=\"end\" >20</text><path d=\"M70 25 V230 H490\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"74\" y=\"20\" font-size=\"19\" text-anchor=\"start\" >Stimmen</text><rect x=\"130\" y=\"136\" width=\"100\" height=\"94\" rx=\"0\" fill=\"#337e9d\" stroke=\"#337e9d\" stroke-width=\"2\"/><rect x=\"320\" y=\"42\" width=\"100\" height=\"188\" rx=\"0\" fill=\"#337e9d\" stroke=\"#337e9d\" stroke-width=\"2\"/><text x=\"180\" y=\"126\" font-size=\"24\" text-anchor=\"middle\" >18</text><text x=\"370\" y=\"32\" font-size=\"24\" text-anchor=\"middle\" >20</text><text x=\"180\" y=\"260\" font-size=\"22\" text-anchor=\"middle\" >A</text><text x=\"370\" y=\"260\" font-size=\"22\" text-anchor=\"middle\" >B</text><text x=\"280\" y=\"291\" font-size=\"18\" text-anchor=\"middle\" >Gruppe</text></g></svg>", "g5_4_40": "<table class=\"math-table\"><caption>Ausflug</caption><tr><th scope=\"col\">Kinder insgesamt</th><th scope=\"col\">Plätze je Bus</th></tr><tr><td>156</td><td>48</td></tr></table>", "g5_4_60": "<svg viewBox=\"0 0 500 190\" role=\"img\" aria-label=\"Zeitleiste: 14:35 Uhr, 95 Minuten Film und anschließend 20 Minuten Pause. Ende unbekannt.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><text x=\"30\" y=\"26\" font-size=\"18\" text-anchor=\"start\" >Beginn</text><text x=\"30\" y=\"59\" font-size=\"23\" text-anchor=\"start\" >14:35 Uhr</text><rect x=\"30\" y=\"88\" width=\"330\" height=\"56\" rx=\"6\" fill=\"#c7e1ef\" stroke=\"#17344e\" stroke-width=\"2\"/><rect x=\"360\" y=\"88\" width=\"110\" height=\"56\" rx=\"6\" fill=\"#f8e3b9\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"195\" y=\"122\" font-size=\"21\" text-anchor=\"middle\" >Film: 95 min</text><text x=\"415\" y=\"122\" font-size=\"20\" text-anchor=\"middle\" >Pause</text><text x=\"415\" y=\"166\" font-size=\"20\" text-anchor=\"middle\" >20 min</text><text x=\"470\" y=\"59\" font-size=\"23\" text-anchor=\"end\" >? Uhr</text><line x1=\"30\" y1=\"68\" x2=\"30\" y2=\"87\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"470\" y1=\"68\" x2=\"470\" y2=\"87\" stroke=\"#17344e\" stroke-width=\"2\" /></g></svg>", "g5_4_80": "<svg viewBox=\"0 0 570 125\" role=\"img\" aria-label=\"Zahlenmaschine: Start unbekannt, mal 2, plus 18, geteilt durch 6, Ergebnis 12.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"10\" y=\"30\" width=\"74\" height=\"68\" rx=\"7\" fill=\"#fff\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"47\" y=\"73\" font-size=\"30\" text-anchor=\"middle\" >?</text><rect x=\"115\" y=\"30\" width=\"95\" height=\"68\" rx=\"7\" fill=\"#dbeaf3\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"162\" y=\"73\" font-size=\"26\" text-anchor=\"middle\" >· 2</text><rect x=\"240\" y=\"30\" width=\"95\" height=\"68\" rx=\"7\" fill=\"#dbeaf3\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"287\" y=\"73\" font-size=\"26\" text-anchor=\"middle\" >+ 18</text><rect x=\"365\" y=\"30\" width=\"95\" height=\"68\" rx=\"7\" fill=\"#dbeaf3\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"412\" y=\"73\" font-size=\"26\" text-anchor=\"middle\" >: 6</text><rect x=\"490\" y=\"30\" width=\"70\" height=\"68\" rx=\"7\" fill=\"#fff\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"525\" y=\"73\" font-size=\"28\" text-anchor=\"middle\" >12</text><line x1=\"86\" y1=\"64\" x2=\"111\" y2=\"64\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M104 58 L111 64 L104 70\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"212\" y1=\"64\" x2=\"237\" y2=\"64\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M230 58 L237 64 L230 70\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"337\" y1=\"64\" x2=\"362\" y2=\"64\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M355 58 L362 64 L355 70\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"462\" y1=\"64\" x2=\"487\" y2=\"64\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M480 58 L487 64 L480 70\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /></g></svg>", "g5_4_100": "<svg viewBox=\"0 0 540 265\" role=\"img\" aria-label=\"Ein Huhn mit zwei Beinen und ein Kaninchen mit vier Beinen; insgesamt 14 Tiere und 38 Beine.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"16\" y=\"12\" width=\"508\" height=\"51\" rx=\"8\" fill=\"#e3edf5\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"270\" y=\"44\" font-size=\"24\" text-anchor=\"middle\" >14 Tiere · 38 Beine insgesamt</text><ellipse cx=\"130\" cy=\"145\" rx=\"54\" ry=\"34\" fill=\"#e9b65a\" stroke=\"#17344e\" stroke-width=\"2\"/><circle cx=\"177\" cy=\"112\" r=\"24\" fill=\"#e9b65a\" stroke=\"#17344e\" stroke-width=\"2\"/><path d=\"M200 107 L221 117 L200 125 Z\" fill=\"#d18c31\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M160 91 Q161 70 170 88 Q180 66 185 90\" fill=\"#dc795e\" stroke=\"#17344e\" stroke-width=\"2\" /><circle cx=\"183\" cy=\"108\" r=\"3\"/><path d=\"M82 142 L54 115 L66 155 Z\" fill=\"#e9b65a\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"115\" y1=\"177\" x2=\"115\" y2=\"209\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"145\" y1=\"177\" x2=\"145\" y2=\"209\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M103 211 H126 M134 211 H158\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"140\" y=\"244\" font-size=\"22\" text-anchor=\"middle\" >Huhn: 2 Beine</text><ellipse cx=\"385\" cy=\"152\" rx=\"66\" ry=\"39\" fill=\"#b7d4e5\" stroke=\"#17344e\" stroke-width=\"2\"/><circle cx=\"431\" cy=\"115\" r=\"30\" fill=\"#b7d4e5\" stroke=\"#17344e\" stroke-width=\"2\"/><ellipse cx=\"416\" cy=\"76\" rx=\"10\" ry=\"34\" transform=\"rotate(-10 416 76)\" fill=\"#b7d4e5\" stroke=\"#17344e\" stroke-width=\"2\"/><ellipse cx=\"444\" cy=\"75\" rx=\"10\" ry=\"34\" transform=\"rotate(12 444 75)\" fill=\"#b7d4e5\" stroke=\"#17344e\" stroke-width=\"2\"/><circle cx=\"440\" cy=\"108\" r=\"3\"/><circle cx=\"321\" cy=\"135\" r=\"13\" fill=\"#b7d4e5\" stroke=\"#17344e\" stroke-width=\"2\"/><line x1=\"345\" y1=\"181\" x2=\"345\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"339\" y1=\"207\" x2=\"352\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"365\" y1=\"181\" x2=\"365\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"359\" y1=\"207\" x2=\"372\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"409\" y1=\"181\" x2=\"409\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"403\" y1=\"207\" x2=\"416\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"429\" y1=\"181\" x2=\"429\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"423\" y1=\"207\" x2=\"436\" y2=\"207\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"400\" y=\"244\" font-size=\"22\" text-anchor=\"middle\" >Kaninchen: 4 Beine</text></g></svg>", "g7_2_40": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">3</th><th scope=\"col\">6</th><th scope=\"col\">8</th></tr><tr><th scope=\"row\">y</th><td>16</td><td>?</td><td>?</td></tr></table>", "g7_2_80": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">6</th><th scope=\"col\">3</th></tr><tr><th scope=\"row\">proportional</th><td>12</td><td>?</td></tr><tr><th scope=\"row\">antiproportional</th><td>12</td><td>?</td></tr></table>", "g7_2_100": "<table class=\"math-table\"><caption>Gleich schnelle Drucker</caption><tr><th scope=\"col\">Drucker</th><th scope=\"col\">Seiten</th><th scope=\"col\">Zeit</th></tr><tr><td>4</td><td>240</td><td>6 min</td></tr><tr><td>2</td><td>360</td><td>?</td></tr></table>", "g7_0_80": "<svg viewBox=\"0 0 540 150\" role=\"img\" aria-label=\"Zahlengerade mit markierten Zahlen −5/6 und 1/3 sowie 0; die gesuchte Mitte ist nicht markiert.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><line x1=\"35\" y1=\"84\" x2=\"510\" y2=\"84\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M500 77 L510 84 L500 91\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"90\" y1=\"71\" x2=\"90\" y2=\"98\" stroke=\"#17344e\" stroke-width=\"3\" /><text x=\"90\" y=\"128\" font-size=\"26\" text-anchor=\"middle\" >−5/6</text><line x1=\"390\" y1=\"71\" x2=\"390\" y2=\"98\" stroke=\"#17344e\" stroke-width=\"3\" /><text x=\"390\" y=\"128\" font-size=\"26\" text-anchor=\"middle\" >1/3</text><line x1=\"304.2857\" y1=\"77\" x2=\"304.2857\" y2=\"91\" stroke=\"#667e92\" stroke-width=\"2\" /><text x=\"304.2857\" y=\"67\" font-size=\"20\" text-anchor=\"middle\" >0</text></g></svg>", "g7_0_100": "<svg viewBox=\"0 0 530 270\" role=\"img\" aria-label=\"Füllstandsmodell: am Anfang 3/4 voll; dann 2/3 des Inhalts trinken; danach 1/5 der ganzen Flasche nachfüllen.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"55\" y=\"30\" width=\"126\" height=\"220\" rx=\"7\" fill=\"#fff\" stroke=\"#17344e\" stroke-width=\"2\"/><rect x=\"55\" y=\"85\" width=\"126\" height=\"165\" rx=\"0\" fill=\"#9ccde2\" stroke=\"#17344e\" stroke-width=\"2\"/><line x1=\"55\" y1=\"85\" x2=\"181\" y2=\"85\" stroke=\"#17344e\" stroke-width=\"1\" /><line x1=\"55\" y1=\"140\" x2=\"181\" y2=\"140\" stroke=\"#17344e\" stroke-width=\"1\" /><line x1=\"55\" y1=\"195\" x2=\"181\" y2=\"195\" stroke=\"#17344e\" stroke-width=\"1\" /><text x=\"118\" y=\"20\" font-size=\"19\" text-anchor=\"middle\" >Am Anfang</text><text x=\"118\" y=\"178\" font-size=\"27\" text-anchor=\"middle\" >3/4</text><path d=\"M211 140 H262 L252 132 M262 140 L252 148\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><rect x=\"280\" y=\"60\" width=\"220\" height=\"72\" rx=\"8\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"390\" y=\"86\" font-size=\"19\" text-anchor=\"middle\" >Trinken</text><text x=\"390\" y=\"112\" font-size=\"22\" text-anchor=\"middle\" >2/3 des Inhalts</text><rect x=\"280\" y=\"157\" width=\"220\" height=\"72\" rx=\"8\" fill=\"#f8e3b9\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"390\" y=\"183\" font-size=\"19\" text-anchor=\"middle\" >Nachfüllen</text><text x=\"390\" y=\"209\" font-size=\"22\" text-anchor=\"middle\" >1/5 der Flasche</text><path d=\"M390 134 V154 L384 146 M390 154 L396 146\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /></g></svg>", "g7_3_20": "<svg viewBox=\"0 0 500 320\" role=\"img\" aria-label=\"Winkel von 225 Grad, mit Bogen auf der überstumpfen Seite.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><line x1=\"230\" y1=\"150\" x2=\"445\" y2=\"150\" stroke=\"#17344e\" stroke-width=\"3\" /><line x1=\"230\" y1=\"150\" x2=\"83\" y2=\"297\" stroke=\"#17344e\" stroke-width=\"3\" /><path d=\"M310 150 A80 80 0 1 0 173.43 206.57\" fill=\"none\" stroke=\"#337e9d\" stroke-width=\"4\" /><text x=\"220\" y=\"48\" font-size=\"28\" text-anchor=\"middle\" >225°</text><text x=\"220\" y=\"136\" font-size=\"17\" text-anchor=\"middle\" >S</text><path d=\"M180 199 L173.43 206.57 L183 208\" fill=\"none\" stroke=\"#337e9d\" stroke-width=\"3\" /></g></svg>", "g7_3_40": "<svg viewBox=\"0 0 530 195\" role=\"img\" aria-label=\"Schematische Karte, Strecke AB 6,4 cm, Maßstab 1 zu 25000; nicht maßstäblich.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"15\" y=\"14\" width=\"500\" height=\"130\" rx=\"8\" fill=\"#eaf0e5\" stroke=\"#899d8f\" stroke-width=\"2\"/><path d=\"M44 105 Q140 18 250 76 T490 42\" fill=\"none\" stroke=\"#c0cdb6\" stroke-width=\"8\" /><line x1=\"80\" y1=\"98\" x2=\"443\" y2=\"55\" stroke=\"#17344e\" stroke-width=\"3\" /><circle cx=\"80\" cy=\"98\" r=\"5\" fill=\"#17344e\"/><circle cx=\"443\" cy=\"55\" r=\"5\" fill=\"#17344e\"/><text x=\"80\" y=\"124\" font-size=\"19\" text-anchor=\"middle\" >A</text><text x=\"443\" y=\"43\" font-size=\"19\" text-anchor=\"middle\" >B</text><text x=\"255\" y=\"66\" font-size=\"22\" text-anchor=\"middle\" >6,4 cm</text><text x=\"265\" y=\"174\" font-size=\"23\" text-anchor=\"middle\" >Maßstab 1 : 25 000</text></g></svg>", "g7_3_80": "<svg viewBox=\"0 0 570 285\" role=\"img\" aria-label=\"Quader mit Kanten 12 cm, 8 cm, 6 cm; separater Würfel mit 2 cm Kantenlänge. Schematische Skizze.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><polygon points=\"70,235 290,235 290,100 70,100\" fill=\"#e1edf5\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"290,235 360,196.5 360,61.5 290,100\" fill=\"#c0d8e6\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"70,100 290,100 360,61.5 140,61.5\" fill=\"#edf5fa\" stroke=\"#17344e\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"235\" x2=\"140\" y2=\"196.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><line x1=\"140\" y1=\"196.5\" x2=\"360\" y2=\"196.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><line x1=\"140\" y1=\"196.5\" x2=\"140\" y2=\"61.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><text x=\"180.0\" y=\"263\" font-size=\"22\" text-anchor=\"middle\" >12 cm</text><text x=\"368\" y=\"233.75\" font-size=\"20\" text-anchor=\"start\" >8 cm</text><text x=\"60\" y=\"167.5\" font-size=\"20\" text-anchor=\"end\" >6 cm</text><polygon points=\"420,205 460,205 460,165 420,165\" fill=\"#f5dba7\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"460,205 476,195 476,155 460,165\" fill=\"#e5ba76\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"420,165 460,165 476,155 436,155\" fill=\"#f9e6c6\" stroke=\"#17344e\" stroke-width=\"2.5\"/><text x=\"445\" y=\"232\" font-size=\"20\" text-anchor=\"middle\" >2 cm</text><text x=\"445\" y=\"256\" font-size=\"17\" text-anchor=\"middle\" >Würfel</text></g></svg>", "g7_3_100": "<svg viewBox=\"0 0 490 270\" role=\"img\" aria-label=\"Beispielhafte Rechteckform mit unbekannten Seitenlängen und Umfang 24 cm, nicht maßstäblich.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"95\" y=\"65\" width=\"300\" height=\"155\" rx=\"0\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"245\" y=\"44\" font-size=\"23\" text-anchor=\"middle\" >24 cm Schnur (Umfang)</text><text x=\"245\" y=\"248\" font-size=\"23\" text-anchor=\"middle\" >? cm</text><text x=\"75\" y=\"144\" font-size=\"23\" text-anchor=\"end\" >? cm</text></g></svg>", "g7_4_60": "<table class=\"math-table\"><tr><th scope=\"col\">Team</th><th scope=\"col\">Würfe</th><th scope=\"col\">Sechsen</th></tr><tr><th scope=\"row\">A</th><td>30</td><td>9</td></tr><tr><th scope=\"row\">B</th><td>50</td><td>14</td></tr></table>", "g7_4_80": "<table class=\"math-table\"><caption>Arithmetisches Mittel: 6,4</caption><tr><th scope=\"col\">1. Zahl</th><th scope=\"col\">2. Zahl</th><th scope=\"col\">3. Zahl</th><th scope=\"col\">4. Zahl</th><th scope=\"col\">5. Zahl</th></tr><tr><td>2</td><td>4</td><td>?</td><td>8</td><td>11</td></tr></table>", "g7_4_100": "<table class=\"math-table\"><caption>Verlauf des Experiments</caption><tr><th scope=\"col\">Stand</th><th scope=\"col\">Würfe insgesamt</th><th scope=\"col\">Sechsen</th><th scope=\"col\">relative Häufigkeit</th></tr><tr><th scope=\"row\">Start</th><td>20</td><td>8</td><td>—</td></tr><tr><th scope=\"row\">Nach anderen Zahlen</th><td>?</td><td>8</td><td>1/4</td></tr><tr><th scope=\"row\">Nach weiteren Sechsen</th><td>?</td><td>?</td><td>1/3</td></tr></table>", "g9_1_20": "<svg viewBox=\"0 0 480 260\" role=\"img\" aria-label=\"Rechtwinkliges Dreieck mit Katheten 6 cm und 8 cm; Hypotenuse unbekannt.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><path d=\"M80 210 H400 L80 35 Z\" fill=\"#dbeaf3\" stroke=\"#17344e\" stroke-width=\"3\" /><path d=\"M80 188 H102 V210\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"58\" y=\"125\" font-size=\"21\" text-anchor=\"end\" >6 cm</text><text x=\"240\" y=\"240\" font-size=\"22\" text-anchor=\"middle\" >8 cm</text><text x=\"253\" y=\"102\" font-size=\"28\" text-anchor=\"middle\" >?</text></g></svg>", "g9_1_60": "<svg viewBox=\"0 0 510 290\" role=\"img\" aria-label=\"Leiter 13 m lang an senkrechter Wand; Abstand des Fußes 5 m; Höhe unbekannt. Schematisch.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"35\" y=\"20\" width=\"75\" height=\"210\" rx=\"0\" fill=\"#d3dde5\" stroke=\"#667e92\" stroke-width=\"2\"/><line x1=\"20\" y1=\"230\" x2=\"480\" y2=\"230\" stroke=\"#17344e\" stroke-width=\"3\" /><line x1=\"110\" y1=\"46\" x2=\"375\" y2=\"230\" stroke=\"#b57729\" stroke-width=\"9\" /><path d=\"M110 211 H129 V230\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"255\" y=\"123\" font-size=\"24\" text-anchor=\"middle\" transform=\"rotate(35 255 123)\">13 m</text><text x=\"130\" y=\"135\" font-size=\"29\" text-anchor=\"middle\" >?</text><line x1=\"110\" y1=\"247\" x2=\"375\" y2=\"247\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"110\" y1=\"241\" x2=\"110\" y2=\"254\" stroke=\"#17344e\" stroke-width=\"2\" /><line x1=\"375\" y1=\"241\" x2=\"375\" y2=\"254\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"242\" y=\"275\" font-size=\"23\" text-anchor=\"middle\" >5 m</text></g></svg>", "g9_1_80": "<svg viewBox=\"0 0 470 280\" role=\"img\" aria-label=\"Rechteck mit Diagonale 17 cm, einer Seite 8 cm und unbekannter anderer Seite.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"85\" y=\"55\" width=\"320\" height=\"175\" rx=\"0\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><line x1=\"85\" y1=\"230\" x2=\"405\" y2=\"55\" stroke=\"#337e9d\" stroke-width=\"3\" /><text x=\"245\" y=\"131\" font-size=\"23\" text-anchor=\"middle\" transform=\"rotate(-29 245 131)\">17 cm</text><text x=\"245\" y=\"258\" font-size=\"23\" text-anchor=\"middle\" >? cm</text><text x=\"70\" y=\"143\" font-size=\"22\" text-anchor=\"end\" >8 cm</text></g></svg>", "g9_1_100": "<svg viewBox=\"0 0 570 285\" role=\"img\" aria-label=\"Quader mit Kanten 6 cm, 8 cm, 24 cm und gesuchter Raumdiagonale. Schematische Skizze.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><polygon points=\"70,235 170,235 170,40 70,40\" fill=\"#e1edf5\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"170,235 220,207.5 220,12.5 170,40\" fill=\"#c0d8e6\" stroke=\"#17344e\" stroke-width=\"2.5\"/><polygon points=\"70,40 170,40 220,12.5 120,12.5\" fill=\"#edf5fa\" stroke=\"#17344e\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"235\" x2=\"120\" y2=\"207.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><line x1=\"120\" y1=\"207.5\" x2=\"220\" y2=\"207.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><line x1=\"120\" y1=\"207.5\" x2=\"120\" y2=\"12.5\" stroke=\"#667e92\" stroke-width=\"1.8\" stroke-dasharray=\"6 5\"/><text x=\"120.0\" y=\"263\" font-size=\"22\" text-anchor=\"middle\" >6 cm</text><text x=\"228\" y=\"239.25\" font-size=\"20\" text-anchor=\"start\" >8 cm</text><text x=\"60\" y=\"137.5\" font-size=\"20\" text-anchor=\"end\" >24 cm</text><line x1=\"70\" y1=\"235\" x2=\"220\" y2=\"12.5\" stroke=\"#b34c31\" stroke-width=\"4\" stroke-dasharray=\"8 5\"/><text x=\"153.0\" y=\"111.75\" font-size=\"27\" text-anchor=\"middle\" font-weight=\"700\">?</text></g></svg>", "g9_2_40": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">1</th><th scope=\"col\">3</th></tr><tr><th scope=\"row\">y</th><td>2</td><td>4</td><td>5</td><td>6</td></tr></table>", "g9_2_60": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">0</th><th scope=\"col\">3</th></tr><tr><th scope=\"row\">y</th><td>−2</td><td>4</td></tr></table>", "g9_2_80": "<table class=\"math-table\"><tr><th scope=\"col\">Tarif</th><th scope=\"col\">Kosten in €</th></tr><tr><th scope=\"row\">A</th><td>2x + 6</td></tr><tr><th scope=\"row\">B</th><td>3x + 2</td></tr></table>", "g9_2_100": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">3</th><th scope=\"col\">5</th></tr><tr><th scope=\"row\">f(x)</th><td>0</td><td>−8</td></tr></table>", "g9_3_60": "<table class=\"math-table\"><tr><th scope=\"col\">x</th><th scope=\"col\">f(x) = −2x²</th><th scope=\"col\">g(x) = 0,5x²</th></tr><tr><td>−4</td><td>?</td><td>?</td></tr></table>", "g9_4_60": "<table class=\"math-table\"><caption>Dasselbe Becken</caption><tr><th scope=\"col\">Pumpen</th><th scope=\"col\">Zeit</th></tr><tr><td>6</td><td>8 h</td></tr><tr><td>4</td><td>?</td></tr></table>", "g9_4_80": "<svg viewBox=\"0 0 530 130\" role=\"img\" aria-label=\"Preisverlauf: Start 100 Euro, plus 20 Prozent, danach minus 20 Prozent; beide neuen Preise unbekannt.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"18\" y=\"30\" width=\"125\" height=\"72\" rx=\"8\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"80\" y=\"75\" font-size=\"29\" text-anchor=\"middle\" >100 €</text><rect x=\"200\" y=\"30\" width=\"125\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"262\" y=\"75\" font-size=\"29\" text-anchor=\"middle\" >? €</text><rect x=\"382\" y=\"30\" width=\"125\" height=\"72\" rx=\"8\" fill=\"#fff\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"444\" y=\"75\" font-size=\"29\" text-anchor=\"middle\" >? €</text><line x1=\"145\" y1=\"66\" x2=\"198\" y2=\"66\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M190 60 L198 66 L190 72\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"172\" y=\"20\" font-size=\"18\" text-anchor=\"middle\" >+20 %</text><line x1=\"327\" y1=\"66\" x2=\"380\" y2=\"66\" stroke=\"#17344e\" stroke-width=\"2\" /><path d=\"M372 60 L380 66 L372 72\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"354\" y=\"20\" font-size=\"18\" text-anchor=\"middle\" >−20 %</text></g></svg>", "g9_4_100": "<svg viewBox=\"0 0 470 285\" role=\"img\" aria-label=\"Schematisches Rechteck, Umfang 34 cm, Seitenlängen unbekannt, Unterschied 5 cm.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"85\" y=\"55\" width=\"305\" height=\"155\" rx=\"0\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"237\" y=\"35\" font-size=\"23\" text-anchor=\"middle\" >Umfang: 34 cm</text><text x=\"237\" y=\"240\" font-size=\"23\" text-anchor=\"middle\" >? cm</text><text x=\"70\" y=\"133\" font-size=\"22\" text-anchor=\"end\" >? cm</text><text x=\"237\" y=\"270\" font-size=\"20\" text-anchor=\"middle\" >Unterschied der Seiten: 5 cm</text></g></svg>", "g11_1_20": "<svg viewBox=\"0 0 480 260\" role=\"img\" aria-label=\"Rechtwinkliges Dreieck mit Katheten a und b sowie Hypotenuse c.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><path d=\"M80 210 H400 L80 40 Z\" fill=\"#e1edf5\" stroke=\"#17344e\" stroke-width=\"3\" /><path d=\"M80 188 H102 V210\" fill=\"none\" stroke=\"#17344e\" stroke-width=\"2\" /><text x=\"65\" y=\"125\" font-size=\"23\" text-anchor=\"middle\" >a</text><text x=\"240\" y=\"240\" font-size=\"23\" text-anchor=\"middle\" >b</text><text x=\"250\" y=\"109\" font-size=\"23\" text-anchor=\"middle\" >c</text></g></svg>", "g11_1_100": "<svg viewBox=\"0 0 480 290\" role=\"img\" aria-label=\"Sechseck ohne eingezeichnete Diagonalen oder Winkelmaße.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><polygon points=\"130,35 350,35 440,145 350,255 130,255 40,145\" fill=\"#dbeaf3\" stroke=\"#17344e\" stroke-width=\"3\"/></g></svg>", "g11_2_40": "<table class=\"math-table\"><tr><th scope=\"col\">Schrauben</th><th scope=\"col\">Masse</th></tr><tr><td>10</td><td>8 g</td></tr><tr><td>75</td><td>?</td></tr></table>", "g11_2_60": "<table class=\"math-table\"><tr><th scope=\"col\">Maurer</th><th scope=\"col\">Zeit</th></tr><tr><td>1</td><td>3 Tage</td></tr><tr><td>6</td><td>?</td></tr></table>", "g11_4_60": "<svg viewBox=\"0 0 525 215\" role=\"img\" aria-label=\"Drei unterscheidbare sechsseitige Würfel, Augenzahlen unbekannt.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"35\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"97.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"97.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel A</text><rect x=\"200\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"262.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"262.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel B</text><rect x=\"365\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"427.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"427.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel C</text></g></svg>", "g11_4_100": "<svg viewBox=\"0 0 525 215\" role=\"img\" aria-label=\"Drei unterscheidbare sechsseitige Würfel, Augenzahlen unbekannt.\" xmlns=\"http://www.w3.org/2000/svg\"><g font-family=\"system-ui, sans-serif\" font-size=\"20\" fill=\"#17344e\"><rect x=\"35\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"97.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"97.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel A</text><rect x=\"200\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"262.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"262.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel B</text><rect x=\"365\" y=\"35\" width=\"125\" height=\"125\" rx=\"13\" fill=\"#e2edf6\" stroke=\"#17344e\" stroke-width=\"2\"/><text x=\"427.5\" y=\"112\" font-size=\"50\" text-anchor=\"middle\" >?</text><text x=\"427.5\" y=\"190\" font-size=\"19\" text-anchor=\"middle\" >Würfel C</text></g></svg>"});
+$('enlargeVisual').addEventListener('click',()=>{const on=$('qbody').classList.toggle('visual-expanded');$('enlargeVisual').setAttribute('aria-pressed',String(on));$('enlargeVisual').textContent=on?'Darstellung verkleinern':'Darstellung vergrößern';if(on) $('visualPanel').scrollIntoView({block:'nearest',behavior:'auto'});});
 const gradeLabels={'5':'Natürliche Zahlen, Rechnen, Diagramme','7':'Rationale Zahlen, Zuordnungen, Wiederholung','9':'Wurzeln, Pythagoras, Funktionen, Parabeln','11':'Originalquiz – fünf mathematische Leitideen'};
 const sessionStates={};
 function showMenu(){if(grade){if(current&&!current.finished&&!confirm('Die laufende Frage abbrechen? Das Feld bleibt ungespielt.'))return;stopTimer();save();sessionStates[grade]=state;}current=null;grade=null;categories=[];document.body.classList.remove('question-open');$('question').hidden=true;$('board').hidden=true;$('teams').hidden=true;$('chooseGrade').hidden=true;$('restart').hidden=true;$('gradeTitle').textContent='Mathequiz · Klassenauswahl';$('gradeMenu').hidden=false;const cards=$('gradeCards');cards.replaceChildren();for(const g of ['5','7','9','11']){const saved=sessionStates[g]||readState(g);const n=Object.keys(saved.used).length;const b=document.createElement('button');b.type='button';b.className='grade-card';const h=document.createElement('strong');h.textContent='Klasse '+g;const d=document.createElement('span');d.textContent=gradeLabels[g];const info=document.createElement('small');info.textContent=n?n+' / 25 Fragen gespielt · Spiel fortsetzen':'25 Fragen · Spiel starten';b.append(h,d,info);b.addEventListener('click',()=>selectGrade(g));cards.append(b);}window.scrollTo(0,0);}
