@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Der Große Preis · Mathe 7</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Der Große Preis · Mathematik</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1530;--panel:#172748;--ink:#f7f9ff;--muted:#c5d5ef;--accent:#f9ca63;--line:#526b90;--green:#80e7b6;font-size:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}html{min-height:100%}body{margin:0;background:#0b1530;color:var(--ink);font:1rem/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-wrap:break-word}main{max-width:1600px;margin:auto;padding:16px 22px 24px;padding-bottom:max(24px,env(safe-area-inset-bottom))}h1,h2,p{margin:0}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:#233a60;color:var(--ink);padding:10px 14px;min-height:46px;font-weight:650;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{cursor:default;opacity:.5}button.primary{background:var(--accent);color:#15213b;border-color:transparent}button.good{background:#17664e;border-color:#339879}button.danger{background:#643753}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.eyebrow{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:750}.top h1{font-size:clamp(28px,3.8vw,52px);letter-spacing:-.03em;line-height:1.13}.sub{color:var(--muted);font-size:.85rem}.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.team{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;min-width:0}.team.active{border-color:var(--accent)}.team input{min-width:0;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:1rem;font-weight:700;padding:5px 0;opacity:1}.team input:disabled{-webkit-text-fill-color:var(--ink);opacity:1;border:0}.team .score{font-size:clamp(24px,3vw,40px);font-weight:800;font-variant-numeric:tabular-nums}.team small{grid-column:1/-1;color:var(--muted);font-size:.76rem;min-height:1em}.team.active small{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.category{display:grid;grid-template-rows:66px repeat(5,minmax(52px,1fr));gap:8px;min-width:0}.catname{display:grid;place-items:center;text-align:center;padding:6px 5px;font-weight:800;font-size:clamp(16px,1.8vw,25px);line-height:1.18;background:#1a3055;border:1px solid var(--line);border-radius:10px;overflow-wrap:normal;hyphens:auto}.tile{min-height:56px;font-size:clamp(26px,3.5vw,48px);font-weight:850;font-variant-numeric:tabular-nums;background:var(--tile);color:#132039;border:0;box-shadow:0 3px 0 #0004;letter-spacing:-.03em;padding:4px}.tile:disabled{background:#233652;color:#aabed9;box-shadow:none;opacity:1}.status{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:10px 0;flex-wrap:wrap}.tools,.actions,.clock-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;min-width:0}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.qtop>div{min-width:0}.badge{color:var(--accent);font-weight:800;font-size:1.12rem}.clock{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:4px}.clock.expired{color:#ff9797}.clock-controls button{font-size:.9rem;min-height:44px;padding:7px 12px}.qbody{min-width:0;margin:18px 0}.qtext{font-size:clamp(1.55rem,3.1vw,2.4rem);line-height:1.37;font-weight:650;white-space:pre-wrap;overflow-wrap:break-word;min-width:0}.qtext.with-visual{font-size:clamp(1.45rem,2.8vw,2rem)}.visual{width:100%;max-width:680px;margin:16px auto 0;background:#f6f9ff;border-radius:12px;padding:10px;color:#0f2542;min-width:0}.visual svg{display:block;width:100%;height:auto}.answer{border-left:5px solid var(--green);padding:16px 18px;background:#102e36;border-radius:0 10px 10px 0;margin:16px 0;font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.45;overflow-wrap:break-word}.answer h3{margin:0 0 6px;color:var(--green);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}.rules{margin-top:14px;color:var(--muted);font-size:.88rem}.rules summary{cursor:pointer;color:var(--ink);font-weight:650;padding:6px 0}.rules p{margin:8px 0}.notice{color:var(--accent);font-weight:700;margin:12px 0}.muted{color:var(--muted)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.actions button{flex:1 1 180px;min-height:52px;font-size:1rem}.actions:empty{display:none}.actions button[hidden]{display:none!important}.actions:has(>button[hidden]:only-child){display:none}.question-open .top{margin-bottom:8px}.question-open .eyebrow,.question-open .top .sub{display:none}.question-open .top h1{font-size:1.35rem}.question-open .team{padding:5px 10px}.question-open .team .score{font-size:1.45rem}.question-open .team small{font-size:.73rem}.question-open .team input{padding:0}.question-open .teams{margin-bottom:10px}.question-open #restart{display:none}.question-open .qtext:focus{outline:none}.startup{border:1px solid var(--accent);border-radius:10px;padding:14px;color:var(--ink);margin:12px 0}.text-large{font-size:21px}
@@ -7,228 +7,854 @@
 @media(min-width:700px) and (max-height:850px) and (orientation:landscape){main{padding:10px 16px 18px}.top{margin-bottom:8px}.top h1{font-size:clamp(26px,3vw,42px)}.teams{margin-bottom:8px}.team{padding:5px 10px;gap:1px 6px}.category{grid-template-rows:56px repeat(5,clamp(48px,8.4vh,74px));gap:7px}.grid{gap:7px}.tile{min-height:48px}.status{margin:6px 0}.rules{margin-top:8px}.panel{padding:16px 20px}.qbody{margin:14px 0}.qtop{padding-bottom:8px}.question-open .top{margin-bottom:6px}}
 @media(max-width:699px){main{padding:12px}.top h1{font-size:30px}.teams{gap:6px}.team{padding:7px;grid-template-columns:1fr;gap:1px}.team .score{font-size:1.5rem}.team small{font-size:.7rem}.team input{font-size:1rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{grid-template-rows:62px repeat(5,48px);gap:5px}.catname{font-size:1rem}.tile{min-height:48px;font-size:1.5rem}.panel{padding:16px}.qtop{align-items:flex-start}.qtext{font-size:1.48rem}.qtext.with-visual{font-size:1.35rem}.actions button{flex:1 1 100%}.question-open .team small{font-size:.65rem}.question-open .team{padding:5px 7px}.question-open .top h1{font-size:1.25rem}.question-open .tools button{font-size:.8rem;padding:8px}.question-open .team input{font-size:.9rem}.question-open .team .score{font-size:1.2rem}}
 @media(hover:hover) and (pointer:fine){button:hover:not(:disabled){filter:brightness(1.12)}}
+.grade-menu{margin:18px 0}.grade-menu h2{font-size:clamp(24px,3vw,40px);margin-bottom:5px}.grade-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.grade-card{text-align:left;padding:20px;min-height:120px;display:grid;gap:6px;align-content:center}.grade-card strong{font-size:clamp(24px,4vw,48px);color:var(--accent)}.grade-card span{font-size:clamp(14px,1.8vw,20px);color:var(--muted);font-weight:500}.grade-card small{font-size:.78rem;color:var(--green)}@media(max-width:480px){.grade-cards{grid-template-columns:1fr}.grade-card{min-height:85px;padding:12px}}[hidden]{display:none!important}
 </style></head><body><main>
-<header class="top"><div><p class="eyebrow">Mathequiz · Klasse 7</p><h1>Der Große Preis</h1><p class="sub">5 Kategorien · 25 Fragen · gemeinsam denken</p></div><div class="tools"><button id="textSize" type="button" aria-pressed="false">A+ Schrift</button><button id="fullscreen" type="button">Vollbild</button><button id="restart" type="button">Neu starten</button></div></header>
-<p id="startup" class="startup">Das Quiz benötigt JavaScript. Falls diese Meldung stehen bleibt, öffne die veröffentlichte Website in Safari (nicht die Dateivorschau).</p><section class="teams" id="teams" aria-label="Punktestände"></section>
-<section id="board"><div class="status"><p id="turn" aria-live="polite"></p><p class="sub" id="progress"></p></div><div class="grid" id="grid" aria-label="Spielfeld"></div><p id="end" class="notice" hidden aria-live="polite"></p><details class="rules"><summary>Spielregeln</summary><p>Das markierte Team wählt ein Feld. Alle Teams dürfen überlegen, das aktive Team antwortet zuerst. Bei einer falschen Antwort oder Zeitablauf kann die Lehrkraft die Frage an das nächste Team weitergeben. Jede Gruppe erhält höchstens einen Versuch pro Frage. Danach wird aufgelöst. Die reguläre Auswahlreihenfolge bleibt erhalten, auch wenn ein anderes Team die Punkte holt. Die Denkzeit wird von der Lehrkraft gestartet und kann verlängert werden. Gleichwertige Begründungen gelten.</p><p>Teamnamen lassen sich oben ändern. Ein Neustart setzt alle Punkte und Felder zurück. Für die Moderation gibt es ein separates Lösungsblatt.</p></details></section>
+<header class="top"><div><p class="eyebrow" id="gradeTitle">Mathequiz · Klassenauswahl</p><h1>Der Große Preis</h1><p class="sub">5 Kategorien · 25 Fragen · gemeinsam denken</p></div><div class="tools"><button id="chooseGrade" type="button" hidden>Klasse wechseln</button><button id="textSize" type="button" aria-pressed="false">A+ Schrift</button><button id="fullscreen" type="button">Vollbild</button><button id="restart" type="button">Neu starten</button></div></header>
+<p id="startup" class="startup">Das Quiz benötigt JavaScript. Falls diese Meldung stehen bleibt, öffne die veröffentlichte Website in Safari (nicht die Dateivorschau).</p><section id="gradeMenu" class="panel grade-menu" hidden><h2>Welche Klasse spielt?</h2><p class="sub">Wählt eine Klassenstufe. Spielstände werden getrennt gespeichert.</p><div id="gradeCards" class="grade-cards"></div></section><section class="teams" id="teams" hidden aria-label="Punktestände"></section>
+<section id="board" hidden><div class="status"><p id="turn" aria-live="polite"></p><p class="sub" id="progress"></p></div><div class="grid" id="grid" aria-label="Spielfeld"></div><p id="end" class="notice" hidden aria-live="polite"></p><details class="rules"><summary>Spielregeln</summary><p>Das markierte Team wählt ein Feld. Alle Teams dürfen überlegen, das aktive Team antwortet zuerst. Bei einer falschen Antwort oder Zeitablauf kann die Lehrkraft die Frage an das nächste Team weitergeben. Jede Gruppe erhält höchstens einen Versuch pro Frage. Danach wird aufgelöst. Die reguläre Auswahlreihenfolge bleibt erhalten, auch wenn ein anderes Team die Punkte holt. Die Denkzeit wird von der Lehrkraft gestartet und kann verlängert werden. Gleichwertige Begründungen gelten.</p><p>Teamnamen lassen sich oben ändern. Ein Neustart setzt alle Punkte und Felder zurück. Für die Moderation gibt es ein separates Lösungsblatt.</p></details></section>
 <section id="question" class="panel" hidden aria-label="Aktuelle Frage"><div class="qtop"><div><p id="qcat" class="badge"></p><p id="attempt" class="muted"></p></div><div><div class="clock" id="clock" aria-live="off">00:00</div><div class="clock-controls" id="timerControls"><button id="startTimer" type="button">Start</button><button id="resetTimer" type="button">Reset</button><button id="extra" type="button">+30 s</button></div></div></div><div id="qbody" class="qbody"><h2 class="qtext" id="qtext" tabindex="-1"></h2><div id="visual" class="visual" hidden></div></div><div id="answer" class="answer" hidden><h3>Lösung</h3><div id="answerText"></div></div><p id="result" class="notice" aria-live="polite" hidden></p><div class="actions" id="attemptActions"><button id="correct" class="good" type="button">Richtig · Punkte vergeben</button><button id="pass" type="button">Falsch · weitergeben</button><button id="reveal" class="danger" type="button">Ohne Punkte auflösen</button></div><div class="actions"><button id="back" class="primary" type="button" hidden>Zurück zum Spielfeld</button></div></section>
 </main><script>
 // FRAGENPOOL: Die 25 Fragen und Lösungen können direkt hier bearbeitet werden.
-const categories = [
-  {
-    "name": "Zahlen & Vorzeichen",
-    "sub": "Ganze und rationale Zahlen",
-    "items": [
-      {
-        "points": 20,
-        "question": "Ordnet die Zahlen der Größe nach. Beginnt mit der kleinsten Zahl.\n−1,2     −1,02     −0,9     −1,12",
-        "answer": "−1,2 < −1,12 < −1,02 < −0,9. Bei negativen Zahlen ist die Zahl mit dem größeren Betrag kleiner.",
-        "label": "Vier negative Dezimalzahlen ordnen",
-        "visual": ""
-      },
-      {
-        "points": 40,
-        "question": "Berechnet.\n−2,75 − (−1,6) + (−0,85)",
-        "answer": "−2,75 + 1,6 − 0,85 = −2.",
-        "label": "Dezimalzahlen: drei Summanden",
-        "visual": ""
-      },
-      {
-        "points": 60,
-        "question": "Berechnet und kürzt vollständig.\n(−3/4) : (9/10) + 1/3",
-        "answer": "(−3/4) · (10/9) + 1/3 = −5/6 + 2/6 = −1/2.",
-        "label": "Bruchdivision und Addition",
-        "visual": ""
-      },
-      {
-        "points": 80,
-        "question": "Welche Zahl liegt auf der Zahlengeraden genau in der Mitte zwischen −5/6 und 1/3? Begründet eure Antwort.",
-        "answer": "−1/4. Der Abstand der beiden Zahlen ist 7/6. Von −5/6 aus geht man die Hälfte, also 7/12, nach rechts: −10/12 + 7/12 = −3/12 = −1/4. Alternativ: (−5/6 + 1/3) : 2.",
-        "label": "Mitte zweier Brüche",
-        "visual": ""
-      },
-      {
-        "points": 100,
-        "question": "Eine Flasche ist zu 3/4 gefüllt. Ihr trinkt 2/3 des vorhandenen Inhalts und füllt danach 1/5 des gesamten Fassungsvermögens nach. Welcher Bruchteil der Flasche ist jetzt gefüllt? Erklärt euren Rechenweg.",
-        "answer": "9/20. Getrunken: 2/3 · 3/4 = 1/2 der ganzen Flasche. Übrig: 3/4 − 1/2 = 1/4. Nachfüllen: 1/4 + 1/5 = 9/20.",
-        "label": "Bruchteile von Bruchteilen",
-        "visual": ""
-      }
-    ]
-  },
-  {
-    "name": "Schlau rechnen",
-    "sub": "Rechengesetze und Termstrukturen",
-    "items": [
-      {
-        "points": 20,
-        "question": "Berechnet unter Beachtung der Vorrangregeln.\n(−4) · (3 − 8) − 6",
-        "answer": "(−4) · (−5) − 6 = 20 − 6 = 14.",
-        "label": "Klammer vor Punkt vor Strich",
-        "visual": ""
-      },
-      {
-        "points": 40,
-        "question": "Rechnet möglichst geschickt. Erklärt, welchen Rechenvorteil ihr nutzt.\n25 · (−17) · 4 + 700",
-        "answer": "25 · 4 · (−17) + 700 = 100 · (−17) + 700 = −1000. Kommutativ- und Assoziativgesetz ermöglichen das Zusammenfassen von 25 und 4.",
-        "label": "25 und 4 zusammenfassen",
-        "visual": ""
-      },
-      {
-        "points": 60,
-        "question": "Setzt genau ein Klammerpaar so, dass die Rechnung den Wert 5 hat. Ihr dürft sonst nichts verändern.\n18 − 6 : 3 + 1",
-        "answer": "(18 − 6) : 3 + 1 = 12 : 3 + 1 = 5.",
-        "label": "Ein Klammerpaar setzen",
-        "visual": ""
-      },
-      {
-        "points": 80,
-        "question": "Tom rechnet: \n(−4) · (6 − 9) = −24 − 36 = −60.\nErklärt seinen Fehler und verbessert den Rechenweg.",
-        "answer": "Das zweite Produkt ist (−4) · 9 = −36. Es wird subtrahiert: −24 − (−36) = −24 + 36 = 12. Der Fehler liegt im Vorzeichen beim zweiten Produkt.",
-        "label": "Fehler beim Ausmultiplizieren",
-        "visual": ""
-      },
-      {
-        "points": 100,
-        "question": "Berechnet möglichst geschickt, ohne die drei ursprünglichen Produkte einzeln auszurechnen. Erklärt, wie ihr die Rechengesetze nutzt.\n49 · 37 − 49 · 17 + 51 · 20",
-        "answer": "49 · (37 − 17) + 51 · 20 = 49 · 20 + 51 · 20 = (49 + 51) · 20 = 100 · 20 = 2000. Zweimal das Distributivgesetz nutzen.",
-        "label": "Zweimal ausklammern",
-        "visual": ""
-      }
-    ]
-  },
-  {
-    "name": "Alles eine Zuordnung",
-    "sub": "Proportional, antiproportional, Dreisatz",
-    "items": [
-      {
-        "points": 20,
-        "question": "Vier gleiche Stifte kosten 3,60 €. Was kosten sieben dieser Stifte?",
-        "answer": "3,60 € : 4 = 0,90 € je Stift; 7 · 0,90 € = 6,30 €.",
-        "label": "Stiftepreis",
-        "visual": ""
-      },
-      {
-        "points": 40,
-        "question": "Die Zuordnung ist antiproportional. Ergänzt die fehlenden Werte und nennt die Antiproportionalitätskonstante.\nx:   3     6     8\ny:  16     ?     ?",
-        "answer": "Konstante: 3 · 16 = 48. Für x = 6 gilt y = 8; für x = 8 gilt y = 6.",
-        "label": "Antiproportionale Tabelle",
-        "visual": ""
-      },
-      {
-        "points": 60,
-        "question": "Die Graphen A und B zeigen die Kosten zweier Angebote. Welches Angebot ist proportional? Begründet. Bei welcher Stückzahl sind beide Angebote gleich teuer, und wie viel kosten sie dann?",
-        "answer": "A ist proportional, weil der Graph eine Ursprungsgerade ist. B hat einen Anfangswert von 4 €. Schnittpunkt: (4 | 12), also bei 4 Stück jeweils 12 €.",
-        "label": "Zwei Angebote im Graphen",
-        "visual": "graph"
-      },
-      {
-        "points": 80,
-        "question": "Eine proportionale und eine antiproportionale Zuordnung gehen beide durch den Punkt (6 | 12). Gebt für beide eine Formel an. Bestimmt, bei welcher der beiden Zuordnungen y für x = 3 größer ist und um wie viel.",
-        "answer": "Proportional: y = 2 · x. Antiproportional: y = 72 : x. Bei x = 3 gilt y = 6 bzw. y = 24. Antiproportional: um 18 größer.",
-        "label": "Zwei Zuordnungen mit einem gemeinsamen Punkt",
-        "visual": ""
-      },
-      {
-        "points": 100,
-        "question": "Vier gleich schnelle Drucker benötigen zusammen sechs Minuten für 240 Seiten. Wie lange benötigen zwei dieser Drucker für 360 Seiten? Erklärt beide Abhängigkeiten.",
-        "answer": "18 Minuten. Vier Drucker brauchen für 360 Seiten 9 Minuten (1,5-fache Seitenzahl). Zwei statt vier Drucker benötigen die doppelte Zeit, also 18 Minuten. Alternativ: 10 Seiten je Drucker und Minute.",
-        "label": "Dreisatz mit zwei Abhängigkeiten",
-        "visual": ""
-      }
-    ]
-  },
-  {
-    "name": "Raum & Größen",
-    "sub": "Winkel, Maßstab, Flächen und Körper",
-    "items": [
-      {
-        "points": 20,
-        "question": "Ein Winkel ist 225° groß. Wie viele Grad fehlen bis zu einem Vollwinkel? Wie heißt die Winkelart des 225°-Winkels?",
-        "answer": "360° − 225° = 135°. Winkelart: überstumpfer Winkel (zwischen 180° und 360°).",
-        "label": "Winkel und Vollwinkel",
-        "visual": ""
-      },
-      {
-        "points": 40,
-        "question": "Auf einer Karte im Maßstab 1 : 25 000 misst eine Strecke 6,4 cm. Wie lang ist diese Strecke in Wirklichkeit? Gebt die Länge in Kilometern an.",
-        "answer": "6,4 cm · 25 000 = 160 000 cm = 1600 m = 1,6 km.",
-        "label": "Maßstab",
-        "visual": ""
-      },
-      {
-        "points": 60,
-        "question": "Aus einem 10 cm × 7 cm großen Rechteck wird oben rechts ein 4 cm × 3 cm großes Rechteck herausgeschnitten. Bestimmt Flächeninhalt und Umfang der verbleibenden Figur.",
-        "answer": "Flächeninhalt: 70 − 12 = 58 cm². Umfang: 10 + 4 + 4 + 3 + 6 + 7 = 34 cm. Die Aussparung entfernt zwei Randstücke und ersetzt sie durch gleich lange Stücke.",
-        "label": "L-Figur: Fläche und Umfang",
-        "visual": "shape"
-      },
-      {
-        "points": 80,
-        "question": "Ein Quader ist 12 cm lang, 8 cm breit und 6 cm hoch. Wie viele Würfel mit 2 cm Kantenlänge passen genau hinein? Wie groß ist die Oberfläche des ursprünglichen Quaders?",
-        "answer": "6 · 4 · 3 = 72 Würfel. Oberfläche: 2 · (12 · 8 + 12 · 6 + 8 · 6) = 2 · (96 + 72 + 48) = 432 cm².",
-        "label": "Quader und kleine Würfel",
-        "visual": ""
-      },
-      {
-        "points": 100,
-        "question": "Eine 24 cm lange Schnur bildet den Rand eines Rechtecks. Die Seitenlängen sollen positive ganze Zentimeter sein. Welche Seitenlängen ergeben die größte Fläche? Begründet, dass kein anderes zulässiges Rechteck größer ist.",
-        "answer": "6 cm × 6 cm, Fläche 36 cm². Die Seitenlängen addieren sich zu 12. Bis auf Vertauschung sind die Möglichkeiten 1×11, 2×10, 3×9, 4×8, 5×7, 6×6; Flächen: 11, 20, 27, 32, 35, 36 cm².",
-        "label": "Maximaler Flächeninhalt",
-        "visual": ""
-      }
-    ]
-  },
-  {
-    "name": "Daten & Zufall",
-    "sub": "Häufigkeiten, Kennwerte und Wahrscheinlichkeiten",
-    "items": [
-      {
-        "points": 20,
-        "question": "Gegeben sind die vier Werte 4, 4, 7 und 9. Bestimmt das arithmetische Mittel und den Median.",
-        "answer": "Mittel: (4 + 4 + 7 + 9) : 4 = 6. Median: (4 + 7) : 2 = 5,5.",
-        "label": "Mittelwert und Median",
-        "visual": ""
-      },
-      {
-        "points": 40,
-        "question": "Bei 40 Würfen ist zwölfmal eine Sechs gefallen. Gebt die relative Häufigkeit der Sechs als vollständig gekürzten Bruch, als Dezimalzahl und als Prozentzahl an.",
-        "answer": "12/40 = 3/10 = 0,3 = 30 %.",
-        "label": "Relative Häufigkeit in drei Darstellungen",
-        "visual": ""
-      },
-      {
-        "points": 60,
-        "question": "Team A erzielt bei 30 Würfen neun Sechsen. Team B erzielt bei 50 Würfen vierzehn Sechsen. Welches Team hat die größere relative Häufigkeit für die Sechs? Begründet rechnerisch.",
-        "answer": "A: 9/30 = 0,30 = 30 %. B: 14/50 = 0,28 = 28 %. Team A hat die größere relative Häufigkeit.",
-        "label": "Absolute und relative Häufigkeit vergleichen",
-        "visual": ""
-      },
-      {
-        "points": 80,
-        "question": "Fünf Zahlen sind der Größe nach sortiert: 2, 4, ?, 8, 11. Ihr arithmetisches Mittel ist 6,4. Bestimmt die fehlende Zahl, den Median und die Spannweite.",
-        "answer": "Summe: 5 · 6,4 = 32. Fehlende Zahl: 32 − (2 + 4 + 8 + 11) = 7. Median: 7; Spannweite: 11 − 2 = 9.",
-        "label": "Fehlender Wert und Kennwerte",
-        "visual": ""
-      },
-      {
-        "points": 100,
-        "question": "Bei 20 Würfen fallen acht Sechsen. Danach fallen zunächst nur andere Augenzahlen, bis die relative Häufigkeit der Sechs 1/4 beträgt. Wie viele zusätzliche Würfe waren das? Danach fallen nur noch Sechsen: Wie viele davon braucht ihr, bis die relative Häufigkeit genau 1/3 beträgt?",
-        "answer": "Zunächst 12 Würfe: 8/32 = 1/4. Danach 4 Sechsen: (8 + 4)/(32 + 4) = 12/36 = 1/3. Begründung ohne Gleichung: für 1/3 müssen 2 Nicht-Sechsen auf eine Sechs kommen; die 24 Nicht-Sechsen bleiben gleich, also braucht man insgesamt 12 Sechsen.",
-        "label": "Relative Häufigkeit rückwärts bestimmen",
-        "visual": ""
-      }
-    ]
-  }
-];
+const questionSets = {
+  "5": [
+    {
+      "name": "Zahlen & Stellenwerte",
+      "sub": "Natürliche Zahlen, Stellenwerte und Runden",
+      "items": [
+        {
+          "points": 20,
+          "question": "Schreibt als Zahl: drei Millionen, vierzigtausend und sieben. Welche Ziffer steht an der Tausenderstelle?",
+          "answer": "3 040 007; an der Tausenderstelle steht 0.",
+          "label": "Zahl lesen",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Ordnet von klein nach groß: 90 090; 99 009; 90 900; 99 090. Wie groß ist der Unterschied zwischen der größten und kleinsten Zahl?",
+          "answer": "90 090 < 90 900 < 99 009 < 99 090; Unterschied: 9 000.",
+          "label": "Zahlen ordnen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Eine natürliche Zahl ergibt beim Runden auf Tausender 48 000. Nennt die kleinste und größte mögliche Zahl.",
+          "answer": "47 500 und 48 499.",
+          "label": "Rundungsgrenzen",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Bildet mit 0, 2, 4, 7 und 9 die größte und die kleinste fünfstellige Zahl. Jede Ziffer muss genau einmal vorkommen. Wie groß ist ihre Differenz?",
+          "answer": "97 420 und 20 479; Differenz: 76 941.",
+          "label": "Ziffern legen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Eine Zahl wird auf Hunderter zu 3 500 und auf Tausender zu 3 000 gerundet. Welche natürlichen Zahlen sind möglich? Begründet die Grenzen.",
+          "answer": "3 450 bis 3 499. Hunderterrundung: 3 450–3 549; Tausenderrundung: 2 500–3 499. Die gemeinsame Menge enthält 50 Zahlen.",
+          "label": "Runden rückwärts",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Rechnen & Teilen",
+      "sub": "Grundrechenarten und schriftliches Rechnen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Berechnet beide Aufgaben: 840 : 7 und 36 · 25.",
+          "answer": "120 und 900.",
+          "label": "Kopfrechnen",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Welcher Faktor fehlt? 24 · □ = 1 152. Erklärt, wie ihr ihn bestimmen könnt.",
+          "answer": "48; 1 152 : 24 = 48.",
+          "label": "Fehlender Faktor",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Berechnet 8 736 : 24. Überprüft das Ergebnis mit einer Multiplikation.",
+          "answer": "364; 364 · 24 = 8 736.",
+          "label": "Schriftliche Division",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Mila behauptet: 6 432 : 8 = 84. Findet ihren Fehler und überprüft das richtige Ergebnis.",
+          "answer": "804; 84 · 8 = 672, 804 · 8 = 6 432. Die Null an der Zehnerstelle fehlt.",
+          "label": "Fehler finden",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Bei einer Division durch 12 ist der Quotient 73 und der Rest 5. Wie lautet die Ausgangszahl? Welche größte Ausgangszahl könnte bei demselben Quotienten entstehen?",
+          "answer": "73 · 12 + 5 = 881. Größter Rest 11; 73 · 12 + 11 = 887.",
+          "label": "Rückwärts rechnen",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Schlau rechnen",
+      "sub": "Rechenvorteile und Vorrangregeln",
+      "items": [
+        {
+          "points": 20,
+          "question": "Berechnet: 18 + 6 · 4 − 10.",
+          "answer": "18 + 24 − 10 = 32.",
+          "label": "Punkt vor Strich",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Berechnet geschickt: 128 + 47 + 72 + 53. Erklärt, welche Zahlen ihr zusammenfasst.",
+          "answer": "128 + 72 = 200; 47 + 53 = 100; zusammen 300.",
+          "label": "Geschickt addieren",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Berechnet 25 · 37 · 4 möglichst geschickt. Erklärt euren Rechenvorteil.",
+          "answer": "25 · 4 · 37 = 100 · 37 = 3 700.",
+          "label": "Geschickt multiplizieren",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Setzt genau ein Klammerpaar so, dass die Rechnung 60 ergibt: 12 + 8 · 3.",
+          "answer": "(12 + 8) · 3 = 60.",
+          "label": "Klammer-Rätsel",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Berechnet ohne schriftliche Multiplikation: 37 · 99 + 37. Begründet, warum euer Rechenweg funktioniert.",
+          "answer": "37 · 99 + 37 · 1 = 37 · (99 + 1) = 3 700. Auch 37 · 100 − 37 + 37 ist möglich.",
+          "label": "Rechenvorteil entdecken",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Daten & Diagramme",
+      "sub": "Säulen- und Balkendiagramme, Tabellen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Das Diagramm zeigt die Stimmen für vier AGs. Welche AG hat die meisten Stimmen? Wie viele Stimmen mehr als die AG mit den wenigsten?",
+          "answer": "Sport: 14; Kunst: 6; Unterschied: 8.",
+          "label": "Diagramm lesen",
+          "visual": "ag"
+        },
+        {
+          "points": 40,
+          "question": "Wie viele Stimmen wurden insgesamt abgegeben? Wie viele Stimmen haben Musik und Schach zusammen?",
+          "answer": "14 + 6 + 10 + 8 = 38; Musik und Schach: 18.",
+          "label": "Diagramm auswerten",
+          "visual": "ag"
+        },
+        {
+          "points": 60,
+          "question": "In einer Klasse wurden 30 Kinder nach ihrem Schulweg gefragt. 12 kommen zu Fuß, 7 mit dem Bus, 5 mit dem Fahrrad. Alle übrigen kommen mit dem Auto. Wie viele sind das?",
+          "answer": "30 − (12 + 7 + 5) = 6.",
+          "label": "Fehlende Zahl",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Im AG-Diagramm wechseln 4 Kinder von Sport zu Kunst und 2 von Musik zu Schach. Welche AG hat dann die meisten Stimmen?",
+          "answer": "Sport 10, Kunst 10, Musik 8, Schach 10. Drei AGs liegen gleichauf.",
+          "label": "Neue Abstimmung",
+          "visual": "ag"
+        },
+        {
+          "points": 100,
+          "question": "Zwei Säulen für 18 und 20 Stimmen werden gezeichnet. Die senkrechte Achse beginnt erst bei 16. Die zweite Säule ist deshalb doppelt so hoch wie die erste. Erklärt, warum das täuscht. Wie sollte die Achse beginnen?",
+          "answer": "Die sichtbaren Höhen sind 2 und 4, obwohl es nur 2 Stimmen Unterschied gibt. Die Säulenachse sollte bei 0 beginnen und gleichmäßig eingeteilt sein.",
+          "label": "Diagramm hinterfragen",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Sachaufgaben & Knobeln",
+      "sub": "Modellieren, mehrere Rechenschritte, Begründen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Eine Klasse kauft 6 Packungen mit je 8 Stiften. Jede Packung kostet 4 €. Wie viele Stifte sind es insgesamt und wie viel kostet der Einkauf?",
+          "answer": "48 Stifte; 24 €.",
+          "label": "Geld",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "156 Kinder fahren auf einen Ausflug. In einen Bus passen 48 Kinder. Wie viele Busse sind mindestens nötig? Wie viele Plätze bleiben frei?",
+          "answer": "4 Busse; 192 − 156 = 36 freie Plätze.",
+          "label": "Verteilen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Ein Film startet um 14:35 Uhr und dauert 95 Minuten. Danach sind 20 Minuten Pause. Wann endet die Pause?",
+          "answer": "Filmende 16:10 Uhr, Pause bis 16:30 Uhr.",
+          "label": "Zeit",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Ich denke mir eine Zahl. Ich verdopple sie, addiere 18 und teile das Ergebnis durch 6. Ich erhalte 12. Welche Zahl war es?",
+          "answer": "Rückwärts: 12 · 6 = 72; 72 − 18 = 54; 54 : 2 = 27.",
+          "label": "Zahlenspiel",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Auf einem Hof sind insgesamt 14 Hühner und Kaninchen. Zusammen haben die Tiere 38 Beine. Wie viele Hühner und wie viele Kaninchen sind es? Begründet.",
+          "answer": "5 Kaninchen und 9 Hühner. 14 Hühner hätten 28 Beine; 10 zusätzliche Beine bedeuten 5 Kaninchen, da jedes 2 Beine mehr hat.",
+          "label": "Köpfe und Beine",
+          "visual": ""
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "name": "Zahlen & Vorzeichen",
+      "sub": "Ganze und rationale Zahlen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Ordnet die Zahlen der Größe nach. Beginnt mit der kleinsten Zahl.\n−1,2     −1,02     −0,9     −1,12",
+          "answer": "−1,2 < −1,12 < −1,02 < −0,9. Bei negativen Zahlen ist die Zahl mit dem größeren Betrag kleiner.",
+          "label": "Vier negative Dezimalzahlen ordnen",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Berechnet.\n−2,75 − (−1,6) + (−0,85)",
+          "answer": "−2,75 + 1,6 − 0,85 = −2.",
+          "label": "Dezimalzahlen: drei Summanden",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Berechnet und kürzt vollständig.\n(−3/4) : (9/10) + 1/3",
+          "answer": "(−3/4) · (10/9) + 1/3 = −5/6 + 2/6 = −1/2.",
+          "label": "Bruchdivision und Addition",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Welche Zahl liegt auf der Zahlengeraden genau in der Mitte zwischen −5/6 und 1/3? Begründet eure Antwort.",
+          "answer": "−1/4. Der Abstand der beiden Zahlen ist 7/6. Von −5/6 aus geht man die Hälfte, also 7/12, nach rechts: −10/12 + 7/12 = −3/12 = −1/4. Alternativ: (−5/6 + 1/3) : 2.",
+          "label": "Mitte zweier Brüche",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Eine Flasche ist zu 3/4 gefüllt. Ihr trinkt 2/3 des vorhandenen Inhalts und füllt danach 1/5 des gesamten Fassungsvermögens nach. Welcher Bruchteil der Flasche ist jetzt gefüllt? Erklärt euren Rechenweg.",
+          "answer": "9/20. Getrunken: 2/3 · 3/4 = 1/2 der ganzen Flasche. Übrig: 3/4 − 1/2 = 1/4. Nachfüllen: 1/4 + 1/5 = 9/20.",
+          "label": "Bruchteile von Bruchteilen",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Schlau rechnen",
+      "sub": "Rechengesetze und Termstrukturen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Berechnet unter Beachtung der Vorrangregeln.\n(−4) · (3 − 8) − 6",
+          "answer": "(−4) · (−5) − 6 = 20 − 6 = 14.",
+          "label": "Klammer vor Punkt vor Strich",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Rechnet möglichst geschickt. Erklärt, welchen Rechenvorteil ihr nutzt.\n25 · (−17) · 4 + 700",
+          "answer": "25 · 4 · (−17) + 700 = 100 · (−17) + 700 = −1000. Kommutativ- und Assoziativgesetz ermöglichen das Zusammenfassen von 25 und 4.",
+          "label": "25 und 4 zusammenfassen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Setzt genau ein Klammerpaar so, dass die Rechnung den Wert 5 hat. Ihr dürft sonst nichts verändern.\n18 − 6 : 3 + 1",
+          "answer": "(18 − 6) : 3 + 1 = 12 : 3 + 1 = 5.",
+          "label": "Ein Klammerpaar setzen",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Tom rechnet: \n(−4) · (6 − 9) = −24 − 36 = −60.\nErklärt seinen Fehler und verbessert den Rechenweg.",
+          "answer": "Das zweite Produkt ist (−4) · 9 = −36. Es wird subtrahiert: −24 − (−36) = −24 + 36 = 12. Der Fehler liegt im Vorzeichen beim zweiten Produkt.",
+          "label": "Fehler beim Ausmultiplizieren",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Berechnet möglichst geschickt, ohne die drei ursprünglichen Produkte einzeln auszurechnen. Erklärt, wie ihr die Rechengesetze nutzt.\n49 · 37 − 49 · 17 + 51 · 20",
+          "answer": "49 · (37 − 17) + 51 · 20 = 49 · 20 + 51 · 20 = (49 + 51) · 20 = 100 · 20 = 2000. Zweimal das Distributivgesetz nutzen.",
+          "label": "Zweimal ausklammern",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Alles eine Zuordnung",
+      "sub": "Proportional, antiproportional, Dreisatz",
+      "items": [
+        {
+          "points": 20,
+          "question": "Vier gleiche Stifte kosten 3,60 €. Was kosten sieben dieser Stifte?",
+          "answer": "3,60 € : 4 = 0,90 € je Stift; 7 · 0,90 € = 6,30 €.",
+          "label": "Stiftepreis",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Die Zuordnung ist antiproportional. Ergänzt die fehlenden Werte und nennt die Antiproportionalitätskonstante.\nx:   3     6     8\ny:  16     ?     ?",
+          "answer": "Konstante: 3 · 16 = 48. Für x = 6 gilt y = 8; für x = 8 gilt y = 6.",
+          "label": "Antiproportionale Tabelle",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Die Graphen A und B zeigen die Kosten zweier Angebote. Welches Angebot ist proportional? Begründet. Bei welcher Stückzahl sind beide Angebote gleich teuer, und wie viel kosten sie dann?",
+          "answer": "A ist proportional, weil der Graph eine Ursprungsgerade ist. B hat einen Anfangswert von 4 €. Schnittpunkt: (4 | 12), also bei 4 Stück jeweils 12 €.",
+          "label": "Zwei Angebote im Graphen",
+          "visual": "graph"
+        },
+        {
+          "points": 80,
+          "question": "Eine proportionale und eine antiproportionale Zuordnung gehen beide durch den Punkt (6 | 12). Gebt für beide eine Formel an. Bestimmt, bei welcher der beiden Zuordnungen y für x = 3 größer ist und um wie viel.",
+          "answer": "Proportional: y = 2 · x. Antiproportional: y = 72 : x. Bei x = 3 gilt y = 6 bzw. y = 24. Antiproportional: um 18 größer.",
+          "label": "Zwei Zuordnungen mit einem gemeinsamen Punkt",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Vier gleich schnelle Drucker benötigen zusammen sechs Minuten für 240 Seiten. Wie lange benötigen zwei dieser Drucker für 360 Seiten? Erklärt beide Abhängigkeiten.",
+          "answer": "18 Minuten. Vier Drucker brauchen für 360 Seiten 9 Minuten (1,5-fache Seitenzahl). Zwei statt vier Drucker benötigen die doppelte Zeit, also 18 Minuten. Alternativ: 10 Seiten je Drucker und Minute.",
+          "label": "Dreisatz mit zwei Abhängigkeiten",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Raum & Größen",
+      "sub": "Winkel, Maßstab, Flächen und Körper",
+      "items": [
+        {
+          "points": 20,
+          "question": "Ein Winkel ist 225° groß. Wie viele Grad fehlen bis zu einem Vollwinkel? Wie heißt die Winkelart des 225°-Winkels?",
+          "answer": "360° − 225° = 135°. Winkelart: überstumpfer Winkel (zwischen 180° und 360°).",
+          "label": "Winkel und Vollwinkel",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Auf einer Karte im Maßstab 1 : 25 000 misst eine Strecke 6,4 cm. Wie lang ist diese Strecke in Wirklichkeit? Gebt die Länge in Kilometern an.",
+          "answer": "6,4 cm · 25 000 = 160 000 cm = 1600 m = 1,6 km.",
+          "label": "Maßstab",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Aus einem 10 cm × 7 cm großen Rechteck wird oben rechts ein 4 cm × 3 cm großes Rechteck herausgeschnitten. Bestimmt Flächeninhalt und Umfang der verbleibenden Figur.",
+          "answer": "Flächeninhalt: 70 − 12 = 58 cm². Umfang: 10 + 4 + 4 + 3 + 6 + 7 = 34 cm. Die Aussparung entfernt zwei Randstücke und ersetzt sie durch gleich lange Stücke.",
+          "label": "L-Figur: Fläche und Umfang",
+          "visual": "shape"
+        },
+        {
+          "points": 80,
+          "question": "Ein Quader ist 12 cm lang, 8 cm breit und 6 cm hoch. Wie viele Würfel mit 2 cm Kantenlänge passen genau hinein? Wie groß ist die Oberfläche des ursprünglichen Quaders?",
+          "answer": "6 · 4 · 3 = 72 Würfel. Oberfläche: 2 · (12 · 8 + 12 · 6 + 8 · 6) = 2 · (96 + 72 + 48) = 432 cm².",
+          "label": "Quader und kleine Würfel",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Eine 24 cm lange Schnur bildet den Rand eines Rechtecks. Die Seitenlängen sollen positive ganze Zentimeter sein. Welche Seitenlängen ergeben die größte Fläche? Begründet, dass kein anderes zulässiges Rechteck größer ist.",
+          "answer": "6 cm × 6 cm, Fläche 36 cm². Die Seitenlängen addieren sich zu 12. Bis auf Vertauschung sind die Möglichkeiten 1×11, 2×10, 3×9, 4×8, 5×7, 6×6; Flächen: 11, 20, 27, 32, 35, 36 cm².",
+          "label": "Maximaler Flächeninhalt",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Daten & Zufall",
+      "sub": "Häufigkeiten, Kennwerte und Wahrscheinlichkeiten",
+      "items": [
+        {
+          "points": 20,
+          "question": "Gegeben sind die vier Werte 4, 4, 7 und 9. Bestimmt das arithmetische Mittel und den Median.",
+          "answer": "Mittel: (4 + 4 + 7 + 9) : 4 = 6. Median: (4 + 7) : 2 = 5,5.",
+          "label": "Mittelwert und Median",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Bei 40 Würfen ist zwölfmal eine Sechs gefallen. Gebt die relative Häufigkeit der Sechs als vollständig gekürzten Bruch, als Dezimalzahl und als Prozentzahl an.",
+          "answer": "12/40 = 3/10 = 0,3 = 30 %.",
+          "label": "Relative Häufigkeit in drei Darstellungen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Team A erzielt bei 30 Würfen neun Sechsen. Team B erzielt bei 50 Würfen vierzehn Sechsen. Welches Team hat die größere relative Häufigkeit für die Sechs? Begründet rechnerisch.",
+          "answer": "A: 9/30 = 0,30 = 30 %. B: 14/50 = 0,28 = 28 %. Team A hat die größere relative Häufigkeit.",
+          "label": "Absolute und relative Häufigkeit vergleichen",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Fünf Zahlen sind der Größe nach sortiert: 2, 4, ?, 8, 11. Ihr arithmetisches Mittel ist 6,4. Bestimmt die fehlende Zahl, den Median und die Spannweite.",
+          "answer": "Summe: 5 · 6,4 = 32. Fehlende Zahl: 32 − (2 + 4 + 8 + 11) = 7. Median: 7; Spannweite: 11 − 2 = 9.",
+          "label": "Fehlender Wert und Kennwerte",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Bei 20 Würfen fallen acht Sechsen. Danach fallen zunächst nur andere Augenzahlen, bis die relative Häufigkeit der Sechs 1/4 beträgt. Wie viele zusätzliche Würfe waren das? Danach fallen nur noch Sechsen: Wie viele davon braucht ihr, bis die relative Häufigkeit genau 1/3 beträgt?",
+          "answer": "Zunächst 12 Würfe: 8/32 = 1/4. Danach 4 Sechsen: (8 + 4)/(32 + 4) = 12/36 = 1/3. Begründung ohne Gleichung: für 1/3 müssen 2 Nicht-Sechsen auf eine Sechs kommen; die 24 Nicht-Sechsen bleiben gleich, also braucht man insgesamt 12 Sechsen.",
+          "label": "Relative Häufigkeit rückwärts bestimmen",
+          "visual": ""
+        }
+      ]
+    }
+  ],
+  "9": [
+    {
+      "name": "Wurzeln & Zahlen",
+      "sub": "Reelle Zahlen und Wurzelrechnung",
+      "items": [
+        {
+          "points": 20,
+          "question": "Berechnet √196 und √0,49.",
+          "answer": "14 und 0,7.",
+          "label": "Wurzeln im Kopf",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Welche der Zahlen −7, √2, 0,25 und √81 sind irrational? Begründet.",
+          "answer": "Nur √2. −7 und 9 sind ganze Zahlen, 0,25 = 1/4 ist rational.",
+          "label": "Zahlenbereiche",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Vereinfacht vollständig: √72 − √18 + √8.",
+          "answer": "6√2 − 3√2 + 2√2 = 5√2.",
+          "label": "Wurzelterm",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Welche Zahl ist größer: √50 oder 7,1? Begründet ohne Taschenrechner.",
+          "answer": "7,1 ist größer, denn 7,1² = 50,41 > 50.",
+          "label": "Wurzel vergleichen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Lea behauptet: √(a + b) = √a + √b für alle nichtnegativen Zahlen a und b. Findet ein Gegenbeispiel. Wann stimmt die Gleichung trotzdem?",
+          "answer": "Z. B. a = 9, b = 16: 5 ≠ 7. Quadrieren zeigt a+b = a+b+2√a√b, also genau dann, wenn a=0 oder b=0.",
+          "label": "Fehlvorstellung",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Pythagoras",
+      "sub": "Rechtwinklige Dreiecke und Anwendungen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Ein rechtwinkliges Dreieck hat Katheten 6 cm und 8 cm. Wie lang ist die Hypotenuse?",
+          "answer": "√(36+64) = 10 cm.",
+          "label": "Hypotenuse",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Ein Dreieck hat Seiten 7 cm, 24 cm und 25 cm. Ist es rechtwinklig? Begründet.",
+          "answer": "Ja: 7² + 24² = 49 + 576 = 625 = 25².",
+          "label": "Winkel prüfen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Eine 13 m lange Leiter lehnt an einer senkrechten Wand. Ihr Fuß steht 5 m von der Wand entfernt. Wie hoch reicht sie?",
+          "answer": "√(169−25) = 12 m.",
+          "label": "Leiter",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Die Diagonale eines Rechtecks ist 17 cm lang, eine Seite 8 cm. Berechnet die andere Seite und den Flächeninhalt.",
+          "answer": "√(289−64) = 15 cm; 120 cm².",
+          "label": "Rechteck",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Ein Quader ist 6 cm breit, 8 cm tief und 24 cm hoch. Wie lang ist die Strecke zwischen zwei gegenüberliegenden Ecken durch das Innere? Erklärt euren Weg.",
+          "answer": "Bodendiagonale √(36+64)=10 cm. Raumdiagonale √(100+576)=26 cm.",
+          "label": "Raumdiagonale",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Funktionen",
+      "sub": "Funktionsbegriff, Werte, lineare Zusammenhänge",
+      "items": [
+        {
+          "points": 20,
+          "question": "Für f(x) = −2x + 5: Berechnet f(−3) und f(4).",
+          "answer": "f(−3)=11; f(4)=−3.",
+          "label": "Funktionswert",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Eine Tabelle enthält die Paare (1|2), (2|4), (1|5) und (3|6). Ist das eine Funktion von x nach y? Begründet.",
+          "answer": "Nein, x=1 wird sowohl 2 als auch 5 zugeordnet.",
+          "label": "Funktion erkennen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Eine Gerade geht durch (0|−2) und (3|4). Gebt eine passende Funktionsgleichung an.",
+          "answer": "Steigung (4−(−2))/3=2; f(x)=2x−2.",
+          "label": "Gerade aus Punkten",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Zwei Tarife kosten in Euro: A(x)=2x+6, B(x)=3x+2. Wann kosten beide gleich viel und welcher ist bei 7 Einheiten günstiger?",
+          "answer": "Bei x=4 kosten beide 14 €. Bei 7: A=20 €, B=23 €; A ist günstiger.",
+          "label": "Tarife vergleichen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Eine lineare Funktion f hat die Nullstelle 3 und erfüllt f(5)=−8. Bestimmt f(x). Erklärt euren Weg.",
+          "answer": "Punkte (3|0) und (5|−8), Steigung −4, f(x)=−4x+12.",
+          "label": "Schnittpunkt rückwärts",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Parabeln",
+      "sub": "Normalparabel und Streckfaktor",
+      "items": [
+        {
+          "points": 20,
+          "question": "Welche Punkte liegen auf y = x²: (−3|9), (2|−4), (0|0)?",
+          "answer": "(−3|9) und (0|0).",
+          "label": "Punkte prüfen",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Die Parabel y = a·x² geht durch (−2|12). Bestimmt a und gebt an, ob sie breiter oder schmaler als die Normalparabel ist.",
+          "answer": "a=3; schmaler.",
+          "label": "Streckfaktor",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "f(x)=−2x² und g(x)=0,5x². Berechnet beide Werte für x=−4 und beschreibt die Öffnung der beiden Parabeln.",
+          "answer": "f(−4)=−32, nach unten; g(−4)=8, nach oben.",
+          "label": "Zwei Parabeln",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Paul sagt: Eine Parabel mit a=−3 ist breiter als die Normalparabel, weil −3 kleiner als 1 ist. Hat er recht? Begründet.",
+          "answer": "Nein. |a|=3>1: Sie ist schmaler und nach unten geöffnet.",
+          "label": "Fehleranalyse",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Wo schneiden sich die Graphen y=x² und y=4x? Findet alle Schnittpunkte und begründet, dass es keine weiteren gibt.",
+          "answer": "x²=4x. x=0 oder bei x≠0 nach Division durch x: x=4. Schnittpunkte (0|0), (4|16).",
+          "label": "Schnittpunkte",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Mathe-Mix",
+      "sub": "Bekannte Inhalte aus den vorherigen Klassen",
+      "items": [
+        {
+          "points": 20,
+          "question": "Ein Pullover kostet 80 €. Der Preis wird um 15 % gesenkt. Wie viel kostet er jetzt?",
+          "answer": "80−12=68 €.",
+          "label": "Prozente",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Rechnet ohne Taschenrechner: 98·37 + 2·37 − 40.",
+          "answer": "100·37−40=3 660.",
+          "label": "Geschickt rechnen",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "6 gleich schnelle Pumpen leeren ein Becken in 8 Stunden. Wie lange brauchen 4 Pumpen für dasselbe Becken?",
+          "answer": "6·8:4 = 12 Stunden.",
+          "label": "Antiproportional",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Ein Preis steigt zuerst um 20 % und sinkt danach um 20 %. Liegt er wieder beim Ausgangspreis? Begründet mit 100 € als Beispiel.",
+          "answer": "Nein: 100 € → 120 € → 96 €, also 4 % unter dem Ausgangspreis.",
+          "label": "Preisfehler",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Ein Rechteck hat Umfang 34 cm. Seine ganzzahligen Seitenlängen unterscheiden sich um 5 cm. Findet die Seitenlängen und den Flächeninhalt.",
+          "answer": "Summe 17, Differenz 5: 11 cm und 6 cm; Fläche 66 cm².",
+          "label": "Rechteck-Knobelaufgabe",
+          "visual": ""
+        }
+      ]
+    }
+  ],
+  "11": [
+    {
+      "name": "Zahl & Operation",
+      "sub": "Originalvorlage",
+      "items": [
+        {
+          "points": 20,
+          "question": "Kürzt vollständig: (5·4·3·2·1)/(1·2·3·4·5).",
+          "answer": "1; Zähler und Nenner sind gleich.",
+          "label": "Kürzen",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Bestimmt die Lösungsmenge: x² = 49.",
+          "answer": "L = {−7; 7}.",
+          "label": "Lösungsmenge",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Wie lautet die Primfaktorzerlegung von 210?",
+          "answer": "210 = 2·3·5·7.",
+          "label": "Primfaktoren",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Zwischen welchen zwei aufeinanderfolgenden Hundertstelzahlen liegt √3?",
+          "answer": "1,73 < √3 < 1,74; 1,73²=2,9929, 1,74²=3,0276.",
+          "label": "Wurzel eingrenzen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Zeigt durch Termumformung, dass die Summe zweier ungerader ganzer Zahlen gerade ist.",
+          "answer": "(2n+1)+(2m+1)=2(n+m+1) für n,m ∈ ℤ; also durch 2 teilbar.",
+          "label": "Ungerade Zahlen",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Größen & Messen",
+      "sub": "Originalvorlage",
+      "items": [
+        {
+          "points": 20,
+          "question": "Wie lautet der Satz des Pythagoras?",
+          "answer": "In einem rechtwinkligen Dreieck gilt a²+b²=c², wobei c die Hypotenuse ist.",
+          "label": "Pythagoras",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Wie lauten die ersten fünf Ziffern von π (einschließlich der 3 vor dem Komma)?",
+          "answer": "3,1415 (nicht gerundet).",
+          "label": "Pi",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Welcher Teil der Hand ist in etwa 1 cm² groß?",
+          "answer": "Z. B. Daumennagel, abhängig von der Handgröße. Andere plausible Beispiele akzeptieren.",
+          "label": "Schätzen",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Nennt die vier Kongruenzsätze für Dreiecke.",
+          "answer": "SSS, SWS, WSW (bzw. zwei Winkel und eine entsprechende Seite), SsW: Winkel gegenüber der längeren der gegebenen Seiten.",
+          "label": "Kongruenz",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Wie groß ist die Innenwinkelsumme eines Sechsecks?",
+          "answer": "(6−2)·180°=720°.",
+          "label": "Winkelsumme",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Struktur & Funktionen",
+      "sub": "Originalvorlage",
+      "items": [
+        {
+          "points": 20,
+          "question": "Wie lautet die allgemeine Normalform einer quadratischen Funktion?",
+          "answer": "f(x)=ax²+bx+c mit a≠0.",
+          "label": "Normalform",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Wenn 10 gleiche Schrauben 8 Gramm wiegen: Wie schwer sind 75 Schrauben?",
+          "answer": "75·8/10 = 60 g.",
+          "label": "Schrauben",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Ein Maurer braucht 3 Tage für eine Mauer. Wie lange brauchen 6 gleich schnell arbeitende Maurer, wenn sie sich nicht behindern?",
+          "answer": "3/6 = 0,5 Tage.",
+          "label": "Maurer",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Beschreibt, wie sich der Graph von f bei f(x+c) und bei f(x)+c verändert.",
+          "answer": "f(x+c): horizontal um −c (für c>0 nach links). f(x)+c: vertikal um c (für c>0 nach oben).",
+          "label": "Verschiebung",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Multipliziert aus und vereinfacht: (a+b)³.",
+          "answer": "a³+3a²b+3ab²+b³.",
+          "label": "Binom",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Raum & Form",
+      "sub": "Originalvorlage",
+      "items": [
+        {
+          "points": 20,
+          "question": "Wie groß sind drei rechte Winkel zusammengerechnet?",
+          "answer": "270°.",
+          "label": "Winkel",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Nennt vier verschiedene „Bewohner“ des Hauses der Vierecke.",
+          "answer": "Z. B. Quadrat, Rechteck, Raute, Parallelogramm; auch Trapez, Drachen.",
+          "label": "Vierecke",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Was beschreibt eine Winkelhalbierende?",
+          "answer": "Eine Halbgerade vom Scheitelpunkt, die den Winkel in zwei gleich große Winkel teilt.",
+          "label": "Winkelhalbierende",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Zeichnet freihändig einen möglichst runden Kreis an die Tafel. Ihr habt drei Versuche.",
+          "answer": "Praktische Aufgabe. Vor dem Versuch Kriterium festlegen: z. B. in vier Richtungen vom geschätzten Mittelpunkt etwa gleich große Radien (maximal 20 % Abweichung vom Mittelwert). Lehrkraft entscheidet nach vereinbartem Maßstab.",
+          "label": "Kreis zeichnen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Zeichnet ein dreieckiges Prisma als Schrägbild an die Tafel.",
+          "answer": "Zwei kongruente, parallele Dreiecke; entsprechende Ecken durch drei parallele Kanten verbunden. Verdeckte Kanten dürfen gestrichelt sein.",
+          "label": "Prisma zeichnen",
+          "visual": ""
+        }
+      ]
+    },
+    {
+      "name": "Daten & Zufall",
+      "sub": "Originalvorlage",
+      "items": [
+        {
+          "points": 20,
+          "question": "Wie groß ist die Wahrscheinlichkeit, mit einem fairen sechsseitigen Würfel eine 1 zu würfeln?",
+          "answer": "1/6.",
+          "label": "Laplace",
+          "visual": ""
+        },
+        {
+          "points": 40,
+          "question": "Wie berechnet man den Durchschnitt der Noten einer Klassenarbeit?",
+          "answer": "Summe aller Noten geteilt durch die Anzahl der Noten (arithmetisches Mittel).",
+          "label": "Notendurchschnitt",
+          "visual": ""
+        },
+        {
+          "points": 60,
+          "question": "Wie viele verschiedene geordnete Ergebnisse gibt es beim Wurf mit drei unterscheidbaren sechsseitigen Würfeln?",
+          "answer": "6³ = 216.",
+          "label": "Drei Würfel",
+          "visual": ""
+        },
+        {
+          "points": 80,
+          "question": "Wie lautet das empirische Gesetz der großen Zahlen?",
+          "answer": "Bei vielen unabhängigen Wiederholungen unter gleichen Bedingungen stabilisiert sich die relative Häufigkeit eines Ereignisses in der Nähe seiner Wahrscheinlichkeit.",
+          "label": "Große Zahlen",
+          "visual": ""
+        },
+        {
+          "points": 100,
+          "question": "Wie groß ist die Wahrscheinlichkeit, mit drei fairen, unabhängig geworfenen sechsseitigen Würfeln einen Drilling zu würfeln?",
+          "answer": "6 günstige von 216 gleich wahrscheinlichen geordneten Ergebnissen: 1/36 ≈ 2,8 %.",
+          "label": "Drilling",
+          "visual": ""
+        }
+      ]
+    }
+  ]
+};
+let grade=null, categories=[];
 const levels=[20,40,60,80,100];
 const timeByPoints={20:30,40:45,60:60,80:90,100:120};
 const tileColors=['#fff2a1','#f9d776','#f4ac63','#ee8c78','#e86574'];
 const $=id=>document.getElementById(id);
-let state={names:['Team 1','Team 2','Team 3'],scores:[0,0,0],turn:0,used:{}};
-const storageKey='grosser-preis-mathe7-v1';
-try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&Array.isArray(saved.names)&&saved.names.length===3&&Array.isArray(saved.scores)&&saved.scores.length===3&&saved.scores.every(n=>Number.isFinite(n))&&[0,1,2].includes(saved.turn)&&saved.used&&typeof saved.used==='object'){state=saved;}}catch(e){}
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}}
+function freshState(){return {names:['Team 1','Team 2','Team 3'],scores:[0,0,0],turn:0,used:{}};}
+let state=freshState();
+function storageKey(g){return 'grosser-preis-mathe'+g+'-v1';}
+function readState(g){try{const saved=JSON.parse(localStorage.getItem(storageKey(g))||'null');if(saved&&Array.isArray(saved.names)&&saved.names.length===3&&Array.isArray(saved.scores)&&saved.scores.length===3&&saved.scores.every(n=>Number.isFinite(n))&&[0,1,2].includes(saved.turn)&&saved.used&&typeof saved.used==='object'){return saved;}}catch(e){}return freshState();}
+function save(){if(grade)try{localStorage.setItem(storageKey(grade),JSON.stringify(state));}catch(e){}}
 let current=null, seconds=0, allotted=0, timer=null, deadline=0;
 function teamName(i){return String(state.names[i]||('Team '+(i+1)));}
 function activeTeam(){return current?(current.chooser+current.attempt)%3:state.turn;}
@@ -239,16 +865,21 @@ function syncTime(){if(timer)seconds=Math.max(0,Math.ceil((deadline-Date.now())/
 function stopTimer(){syncTime();if(timer)clearInterval(timer);timer=null;renderClock();}
 function startTimer(){if(timer){stopTimer();return;}if(seconds<=0||!current||current.finished)return;deadline=Date.now()+seconds*1000;timer=setInterval(()=>{syncTime();if(seconds===0)stopTimer();else renderClock();},150);renderClock();}
 function setTime(n){stopTimer();allotted=n;seconds=n;renderClock();}
-function openQuestion(ci,ri){if(current)return;const item=categories[ci].items[ri];current={ci,ri,item,chooser:state.turn,attempt:0,finished:false};$('board').hidden=true;$('question').hidden=false;document.body.classList.add('question-open');$('qcat').textContent=categories[ci].name+' · '+item.points+' Punkte';$('qtext').textContent=item.question;$('qtext').classList.toggle('with-visual',!!item.visual);$('qbody').classList.toggle('has-visual',!!item.visual);$('visual').hidden=!item.visual;$('visual').innerHTML=item.visual==='graph'?graphSVG:item.visual==='shape'?shapeSVG:'';$('answer').hidden=true;$('result').hidden=true;$('back').hidden=true;$('attemptActions').hidden=false;$('timerControls').hidden=false;setTime(timeByPoints[item.points]);renderAttempt();window.scrollTo(0,0);}
+function openQuestion(ci,ri){if(current)return;const item=categories[ci].items[ri];current={ci,ri,item,chooser:state.turn,attempt:0,finished:false};$('board').hidden=true;$('question').hidden=false;document.body.classList.add('question-open');$('qcat').textContent=categories[ci].name+' · '+item.points+' Punkte';$('qtext').textContent=item.question;$('qtext').classList.toggle('with-visual',!!item.visual);$('qbody').classList.toggle('has-visual',!!item.visual);$('visual').hidden=!item.visual;$('visual').innerHTML=item.visual==='graph'?graphSVG:item.visual==='shape'?shapeSVG:item.visual==='ag'?agSVG:'';$('answer').hidden=true;$('result').hidden=true;$('back').hidden=true;$('attemptActions').hidden=false;$('timerControls').hidden=false;setTime(timeByPoints[item.points]);renderAttempt();window.scrollTo(0,0);}
 function renderAttempt(){renderTeams();$('attempt').textContent=teamName(activeTeam())+' antwortet · Versuch '+(current.attempt+1)+' von 3';$('pass').textContent=current.attempt===2?'Falsch · auflösen':'Falsch · weitergeben';}
 function finish(winner){if(!current||current.finished)return;const i=current.item;const key=current.ci+'-'+current.ri;stopTimer();current.finished=true;if(winner!==null)state.scores[winner]+=i.points;state.used[key]=winner;state.turn=(current.chooser+1)%3;save();$('answerText').textContent=i.answer;$('answer').hidden=false;$('result').textContent=winner===null?'Keine Punkte für diese Frage.':teamName(winner)+' erhält '+i.points+' Punkte!';$('result').hidden=false;$('attemptActions').hidden=true;$('timerControls').hidden=true;$('back').hidden=false;renderTeams();requestAnimationFrame(()=>{if($('back').getBoundingClientRect().bottom>window.innerHeight){$('answer').scrollIntoView({block:'start',behavior:'auto'});}});}
 $('startTimer').addEventListener('click',startTimer);$('resetTimer').addEventListener('click',()=>setTime(allotted));$('extra').addEventListener('click',()=>{if(current&&!current.finished){syncTime();seconds+=30;if(timer)deadline+=30000;renderClock();}});
-$('correct').addEventListener('click',()=>{if(current&&!current.finished)finish(activeTeam());});$('pass').addEventListener('click',()=>{if(!current||current.finished)return;if(current.attempt===2){finish(null);return;}current.attempt++;setTime(30);renderAttempt();});$('reveal').addEventListener('click',()=>finish(null));$('back').addEventListener('click',()=>{if(!current||!current.finished)return;current=null;$('question').hidden=true;$('board').hidden=false;document.body.classList.remove('question-open');renderTeams();renderBoard();window.scrollTo(0,0);});$('restart').addEventListener('click',()=>{if(!confirm('Alle Punkte und gespielten Felder zurücksetzen?'))return;stopTimer();current=null;state.scores=[0,0,0];state.used={};state.turn=0;save();$('question').hidden=true;$('board').hidden=false;document.body.classList.remove('question-open');renderTeams();renderBoard();window.scrollTo(0,0);});
+$('correct').addEventListener('click',()=>{if(current&&!current.finished)finish(activeTeam());});$('pass').addEventListener('click',()=>{if(!current||current.finished)return;if(current.attempt===2){finish(null);return;}current.attempt++;setTime(30);renderAttempt();});$('reveal').addEventListener('click',()=>finish(null));$('back').addEventListener('click',()=>{if(!current||!current.finished)return;current=null;$('question').hidden=true;$('board').hidden=false;document.body.classList.remove('question-open');renderTeams();renderBoard();window.scrollTo(0,0);});$('restart').addEventListener('click',()=>{if(!grade)return;if(!confirm('Alle Punkte und gespielten Felder zurücksetzen?'))return;stopTimer();current=null;state.scores=[0,0,0];state.used={};state.turn=0;save();$('question').hidden=true;$('board').hidden=false;document.body.classList.remove('question-open');renderTeams();renderBoard();window.scrollTo(0,0);});
 $('textSize').addEventListener('click',()=>{const on=document.documentElement.classList.toggle('text-large');$('textSize').setAttribute('aria-pressed',String(on));$('textSize').textContent=on?'A− Schrift':'A+ Schrift';});
 const fsRoot=document.documentElement;const enterFS=fsRoot.requestFullscreen||fsRoot.webkitRequestFullscreen;const leaveFS=document.exitFullscreen||document.webkitExitFullscreen;const fsActive=()=>document.fullscreenElement||document.webkitFullscreenElement;const fsAllowed=document.fullscreenEnabled||document.webkitFullscreenEnabled;
 $('fullscreen').hidden=!(enterFS&&leaveFS&&fsAllowed);$('fullscreen').addEventListener('click',async()=>{try{if(fsActive())await leaveFS.call(document);else await enterFS.call(fsRoot);}catch(e){alert('Vollbild ist in diesem Browser nicht verfügbar. Das Quiz funktioniert auch ohne Vollbild.');}});function updateFS(){$('fullscreen').textContent=fsActive()?'Vollbild beenden':'Vollbild';}document.addEventListener('fullscreenchange',updateFS);document.addEventListener('webkitfullscreenchange',updateFS);
 // Diagramme: lokal eingebettete SVGs, ohne Bibliotheken oder Internetzugriff.
 const graphSVG=`<svg viewBox="0 0 560 300" role="img" aria-label="Kosten in Euro über der Stückzahl; zwei Geraden A und B"><rect width="560" height="300" fill="#f6f9ff"/><g stroke="#d5e0ed" stroke-width="1">${[0,1,2,3,4,5,6].map(x=>`<line x1="${58+70*x}" y1="20" x2="${58+70*x}" y2="244"/>`).join('')}${[0,4,8,12,16,20].map(y=>`<line x1="58" y1="${244-y*11}" x2="478" y2="${244-y*11}"/>`).join('')}</g><g stroke="#142b49" stroke-width="2"><path d="M58 15 V244 H492" fill="none"/></g><g fill="#142b49" font-size="16" text-anchor="middle">${[0,1,2,3,4,5,6].map(x=>`<text x="${58+70*x}" y="265">${x}</text>`).join('')}${[4,8,12,16,20].map(y=>`<text x="36" y="${249-y*11}">${y}</text>`).join('')}<text x="490" y="287">Stück</text><text x="65" y="15" text-anchor="start">Euro</text></g><path d="M58 244 L478 46" fill="none" stroke="#0a7283" stroke-width="4"/><path d="M58 200 L478 68" fill="none" stroke="#b34825" stroke-width="4" stroke-dasharray="12 5"/><g font-size="20" font-weight="bold"><text x="490" y="46" fill="#0a7283">A</text><text x="490" y="86" fill="#b34825">B</text></g></svg>`;
 const shapeSVG=`<svg viewBox="0 0 480 280" role="img" aria-label="L-Figur: Rechteck 10 mal 7 Zentimeter, oben rechts ausgeschnittenes Rechteck 4 mal 3 Zentimeter"><path d="M65 35 H245 V125 H365 V245 H65 Z" fill="#bbdce9" stroke="#164960" stroke-width="3"/><path d="M245 35 H365 V125" fill="none" stroke="#8596a7" stroke-width="2" stroke-dasharray="7 5"/><g font-size="18" fill="#102b43" text-anchor="middle"><text x="215" y="268">10 cm</text><text x="42" y="144" transform="rotate(-90 42 144)">7 cm</text><text x="305" y="24">4 cm</text><text x="388" y="83" transform="rotate(90 388 83)">3 cm</text></g></svg>`;
-renderTeams();renderBoard();$('startup').hidden=true;
+const agSVG=`<svg viewBox="0 0 560 310" role="img" aria-label="Säulendiagramm der AG-Wahl"><rect width="560" height="310" fill="#f6f9ff"/><g stroke="#d5e0ed"><path d="M65 250 H520"/><path d="M65 222 H520"/><path d="M65 194 H520"/><path d="M65 166 H520"/><path d="M65 138 H520"/><path d="M65 110 H520"/><path d="M65 82 H520"/><path d="M65 54 H520"/><path d="M65 26 H520"/></g><path d="M65 20 V250 H530" stroke="#142b49" stroke-width="2" fill="none"/><g font-size="17" fill="#142b49" text-anchor="end"><text x="52" y="256">0</text><text x="52" y="228">2</text><text x="52" y="200">4</text><text x="52" y="172">6</text><text x="52" y="144">8</text><text x="52" y="116">10</text><text x="52" y="88">12</text><text x="52" y="60">14</text><text x="52" y="32">16</text></g><text x="65" y="16" font-size="16" fill="#142b49">Stimmen</text><rect x="100" y="54" width="64" height="196" fill="#337e9d"/><text x="132" y="278" font-size="18" text-anchor="middle" fill="#142b49">Sport</text><rect x="210" y="166" width="64" height="84" fill="#337e9d"/><text x="242" y="278" font-size="18" text-anchor="middle" fill="#142b49">Kunst</text><rect x="320" y="110" width="64" height="140" fill="#337e9d"/><text x="352" y="278" font-size="18" text-anchor="middle" fill="#142b49">Musik</text><rect x="430" y="138" width="64" height="112" fill="#337e9d"/><text x="462" y="278" font-size="18" text-anchor="middle" fill="#142b49">Schach</text></svg>`;
+const gradeLabels={'5':'Natürliche Zahlen, Rechnen, Diagramme','7':'Rationale Zahlen, Zuordnungen, Wiederholung','9':'Wurzeln, Pythagoras, Funktionen, Parabeln','11':'Originalquiz – fünf mathematische Leitideen'};
+const sessionStates={};
+function showMenu(){if(grade){if(current&&!current.finished&&!confirm('Die laufende Frage abbrechen? Das Feld bleibt ungespielt.'))return;stopTimer();save();sessionStates[grade]=state;}current=null;grade=null;categories=[];document.body.classList.remove('question-open');$('question').hidden=true;$('board').hidden=true;$('teams').hidden=true;$('chooseGrade').hidden=true;$('restart').hidden=true;$('gradeTitle').textContent='Mathequiz · Klassenauswahl';$('gradeMenu').hidden=false;const cards=$('gradeCards');cards.replaceChildren();for(const g of ['5','7','9','11']){const saved=sessionStates[g]||readState(g);const n=Object.keys(saved.used).length;const b=document.createElement('button');b.type='button';b.className='grade-card';const h=document.createElement('strong');h.textContent='Klasse '+g;const d=document.createElement('span');d.textContent=gradeLabels[g];const info=document.createElement('small');info.textContent=n?n+' / 25 Fragen gespielt · Spiel fortsetzen':'25 Fragen · Spiel starten';b.append(h,d,info);b.addEventListener('click',()=>selectGrade(g));cards.append(b);}window.scrollTo(0,0);}
+function selectGrade(g){grade=g;categories=questionSets[g];state=sessionStates[g]||readState(g);current=null;$('gradeTitle').textContent='Mathequiz · Klasse '+g;$('gradeMenu').hidden=true;$('chooseGrade').hidden=false;$('restart').hidden=false;$('teams').hidden=false;$('board').hidden=false;renderTeams();renderBoard();window.scrollTo(0,0);}
+$('chooseGrade').addEventListener('click',showMenu);showMenu();$('startup').hidden=true;
 </script></body></html>
